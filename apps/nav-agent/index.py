@@ -71,6 +71,7 @@ def navigate(s: Scenario):
 # Phase 1: public-facing demo accepts only predefined synthetic scenarios.
 from benchmark import SCENARIOS, report
 from intent import resolve
+from source_registry import evidence, public_catalog
 
 class DemoScenario(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -81,7 +82,9 @@ class DemoScenario(BaseModel):
 @app.post("/api/demo")
 def demo(s: DemoScenario):
     text, language, urgent = SCENARIOS[s.scenario]
-    return {"scenario": s.scenario, "query": text, **resolve(text, s.insurance, language, urgent)}
+    result = resolve(text, s.insurance, language, urgent)
+    return {"scenario": s.scenario, "query": text, **result,
+            "evidence": evidence(s.insurance, result["intent"])}
 
 @app.get("/api/metrics")
 def metrics():
@@ -92,3 +95,8 @@ def metrics():
 def challenge_metrics():
     from stress_eval import report as stress_report
     return stress_report()
+
+
+@app.get("/api/sources")
+def sources():
+    return public_catalog()
