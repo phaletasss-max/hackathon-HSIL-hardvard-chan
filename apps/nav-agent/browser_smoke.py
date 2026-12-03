@@ -101,7 +101,11 @@ def main():
             narrow.on("pageerror",lambda error: errors.append(str(error)))
             narrow.goto(URL)
             expect(narrow.locator("#challenge-compare tr")).to_have_count(5)
-            assert narrow.evaluate("document.documentElement.scrollWidth <= innerWidth"), "320px overflow"
+            overflow=narrow.evaluate("""() => ({width:innerWidth,scroll:document.documentElement.scrollWidth, offenders:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1 && !e.closest(".table-wrap")).slice(0,15).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right}))})""")
+            assert overflow["scroll"]<=overflow["width"], overflow
+            narrow.locator("#run").click()
+            expect(narrow.locator("#source-evidence")).to_be_visible()
+            assert narrow.evaluate("document.documentElement.scrollWidth <= innerWidth"), "320px result overflow"
             narrow.screenshot(path=str(OUT/"narrow-320.png"),full_page=True)
             narrow.close()
             assert not errors, errors
