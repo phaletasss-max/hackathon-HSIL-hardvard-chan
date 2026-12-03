@@ -14,6 +14,7 @@ from benchmark import CASES as SMOKE
 from intent import MODEL, REFERENCES, keyword_baseline, normalize
 from stress_cases import CASES as CHALLENGE
 from stress_eval import ratio
+from candidate_v2 import predict as candidate_predict
 
 LABELS=set(REFERENCES)|{"abstain"}
 FIELDS={"case_id","author_group","expected","text","synthetic"}
@@ -78,6 +79,7 @@ def run(raw):
         "independence_verified":False,"clinical_validation":False,
         "retrieval":summarize(rows,lambda t:MODEL.predict(t)["intent"]),
         "keywords":summarize(rows,keyword_baseline),
+        "experimental_candidate":summarize(rows,candidate_predict),
         "limitations":"Only exact normalized overlap is checked. Synthetic flag and group labels are self-reported. Human review of provenance, near duplicates, language, label quality and patient-data exclusion is required.",
     }
 

@@ -32,3 +32,5 @@ Reportar números absolutos, denominadores, intervalos Wilson descriptivos, exac
 
 ## Evaluación de impacto humano (propuesta, no realizada)
 Probar tareas ficticias con usuarios y personal autorizado, con consentimiento y aprobación pertinente. Usar el mismo conjunto de objetivos en flujo habitual vs RutaSana, contrabalancear orden; medir éxito de tarea, tiempo hasta respuesta correcta, pasos y errores. Documentar pérdidas, accesibilidad y comprensión. No recolectar identidad en la demo. Estimar costo por tarea resuelta: (costo de infraestructura + soporte + mantenimiento + revisión) / tareas correctamente resueltas. No confundir reducción de tiempo con ahorro real sin un modelo de costos validado.
+
+El runner incluye comparación con scope-gate-v2 experimental y palabras clave. Congelar todos los modelos antes de abrir el conjunto final. El challenger es un sistema de reglas de alcance que complementa el trabajo de IA estadística; no presentarlo como modelo clínico ni como IA avanzada validada. Mantenerlo fuera de la API pública hasta aprobación.

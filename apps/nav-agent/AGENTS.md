@@ -25,3 +25,5 @@ For Blender: design/blender/README.md. Generated art is a reference; build_scene
 Use Blender locally to refine the hero, optimize asset sizes, validate mobile and keyboard flows, and build a reviewed independent evaluation corpus. No Vercel projects or domains yet. Keep the README's research status honest.
 
 Challenge benchmark: python stress_eval.py. Keep stress_cases.py v1 frozen; do not tune the original model on that set or label results independent. Any subsequent candidate must use a separately authored calibration and held-out evaluation set. The public demo must remain preset-only until clinical, linguistic and privacy gates pass.
+
+Offline evaluation: read ../../docs/rutasana-evaluation-protocol.md and ../../docs/rutasana-model-experiments.md. Use python compare_candidate.py for exposed regression comparisons. The experimental scope-gate-v2 is not the production demo; preserve that boundary. Candidate reports are saved by CI. No model may claim independent validation before human provenance review.

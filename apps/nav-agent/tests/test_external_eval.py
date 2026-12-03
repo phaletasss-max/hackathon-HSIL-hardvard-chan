@@ -12,6 +12,7 @@ def test_report_excludes_input_text_and_handles_empty_classes():
     r=row()
     result=run(data(r))
     assert result["n"]==1 and not result["independence_verified"]
+    assert result["experimental_candidate"]["in_scope_accuracy"]["n"]==1
     assert not result["minimum_sample_target_met"]
     assert result["retrieval"]["outside_abstention"]["n"]==0
     assert r["text"] not in json.dumps(result,ensure_ascii=False)

@@ -8,6 +8,7 @@ from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 from benchmark import report
 from stress_eval import report as stress_report
+from compare_candidate import report as candidate_report
 
 OUT = Path("evidence")
 URL = "http://127.0.0.1:8765"
@@ -90,6 +91,7 @@ def main():
             browser.close()
         (OUT/"benchmark.json").write_text(json.dumps(report(),ensure_ascii=False,indent=2),encoding="utf-8")
         (OUT/"challenge.json").write_text(json.dumps(stress_report(),ensure_ascii=False,indent=2),encoding="utf-8")
+        (OUT/"candidate-comparison.json").write_text(json.dumps(candidate_report(),ensure_ascii=False,indent=2),encoding="utf-8")
         print("Browser smoke: desktop/mobile, live metrics, insurance sources, escalation, abstention, reduced motion, overflow and JS errors: PASS")
     finally:
         server.terminate()
