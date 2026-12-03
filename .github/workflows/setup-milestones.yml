@@ -1,0 +1,20 @@
+name: Initialize HSIL milestones
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature-foundations]
+    paths: ['.github/workflows/setup-milestones.yml', 'scripts/setup-milestones.py']
+permissions:
+  contents: read
+  issues: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/setup-milestones.py
+        env:
+          GH_TOKEN: ${{ github.token }}
