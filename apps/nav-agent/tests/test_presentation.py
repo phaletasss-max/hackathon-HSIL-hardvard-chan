@@ -73,3 +73,16 @@ def test_architecture_separates_current_and_future(lang):
         assert html.count('class="arch-node"')==5
         assert "ScopeGate v2" in html and "RAG + LLM" in html and "ClinShield" in html
         assert ("not active in demo" if lang=="en" else "no activa en la demo") in html
+
+@pytest.mark.parametrize("lang",["en","es"])
+def test_presenter_mode_and_team(lang):
+    from presenter_ui import JS
+    response=c.get("/present",params={"lang":lang})
+    html=response.text
+    assert 'id="team"' in html and html.count('class="team-card"')==5
+    assert 'id="presenter-launch"' in html and 'id="presenter-controls"' in html
+    digest=base64.b64encode(hashlib.sha256(JS.encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in response.headers["content-security-policy"]
+    assert "<script>"+JS+"</script>" in html
+    offline=render(lang,offline=True)
+    assert 'id="team"' in offline and 'id="presenter-launch"' not in offline and "<script" not in offline

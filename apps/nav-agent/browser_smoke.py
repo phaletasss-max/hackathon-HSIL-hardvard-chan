@@ -187,6 +187,24 @@ def main():
                 expect(animated.locator(".motion-progress")).to_be_hidden()
                 assert animated.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=="auto"
                 animated.close()
+            # Presenter controls are an optional local enhancement.
+            for lang in ("en","es"):
+                presenter=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+                presenter.on("pageerror",lambda error: errors.append(str(error)))
+                presenter.goto(URL+"/present?lang="+lang)
+                expect(presenter.locator(".team-card")).to_have_count(5)
+                presenter.locator("#presenter-launch").click()
+                expect(presenter.locator("#presenter-controls")).to_be_visible()
+                expect(presenter.locator("#presenter-status")).to_contain_text("1 / 7")
+                expect(presenter.locator("#presenter-prev")).to_be_disabled()
+                presenter.locator("#presenter-next").click()
+                expect(presenter.locator("#presenter-status")).to_contain_text("2 / 7")
+                presenter.locator("#presenter-next").press("ArrowRight")
+                expect(presenter.locator("#presenter-status")).to_contain_text("3 / 7")
+                presenter.screenshot(path=str(OUT/f"presenter-mode-{lang}.png"))
+                presenter.locator("#presenter-close").press("Escape")
+                expect(presenter.locator("#presenter-controls")).to_be_hidden()
+                presenter.close()
             assert not errors, errors
             browser.close()
         (OUT/"benchmark.json").write_text(json.dumps(report(),ensure_ascii=False,indent=2),encoding="utf-8")
