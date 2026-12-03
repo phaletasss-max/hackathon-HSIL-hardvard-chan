@@ -36,3 +36,6 @@ Abrir http://127.0.0.1:8000/present?lang=en (o es) y la demo principal en otra p
 - [ ] Verificar modo avión, proyector y zoom.
 - [ ] No introducir información real, ni prometer diagnóstico, citas, cobertura o soporte quechua.
 - [ ] No publicar en Vercel sin aprobación; no se ha confirmado piloto.
+
+## Paquete portable con trazabilidad
+Ejecutar `python demo_bundle.py` desde apps/nav-agent. Genera evidence/rutasana-demo.zip con dos HTML, benchmark, challenge, comparación, catálogo, supuestos de impacto y manifest.json (commit, estado limpio/sucio y SHA-256 por archivo). Los hashes verifican integridad, no autenticidad. Las capturas y performance.json se conservan en el artifact CI por separado. No distribuir como evidencia clínica. El ZIP es generado, no se versiona; el código sí.

@@ -50,3 +50,5 @@ Sección #impact y POST /api/impact: simulador de valor administrativo y costo o
 
 ## Presentación HSIL
 Abrir /present?lang=en o /present?lang=es. python export_presentation.py genera dos HTML autocontenidos en evidence/ con resultados calculados por la versión local. Los vínculos oficiales requieren conexión solo si se abren. La exportación no es una API viva. Ver docs/rutasana-demo-runbook.md.
+
+Para crear un ZIP portable de presentación con evidencia y hashes por archivo: `python demo_bundle.py`. Se genera en evidence/rutasana-demo.zip y queda incluido en el artifact CI junto a capturas y rendimiento.
