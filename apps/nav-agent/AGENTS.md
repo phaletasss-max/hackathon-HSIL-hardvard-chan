@@ -27,3 +27,5 @@ Use Blender locally to refine the hero, optimize asset sizes, validate mobile an
 Challenge benchmark: python stress_eval.py. Keep stress_cases.py v1 frozen; do not tune the original model on that set or label results independent. Any subsequent candidate must use a separately authored calibration and held-out evaluation set. The public demo must remain preset-only until clinical, linguistic and privacy gates pass.
 
 Offline evaluation: read ../../docs/rutasana-evaluation-protocol.md and ../../docs/rutasana-model-experiments.md. Use python compare_candidate.py for exposed regression comparisons. The experimental scope-gate-v2 is not the production demo; preserve that boundary. Candidate reports are saved by CI. No model may claim independent validation before human provenance review.
+
+Presentation: /present?lang=en or es. Run python export_presentation.py for standalone HTML. Metrics are computed; offline snapshots must not be misrepresented as live calls. Keep the clinical and independent validation caveats visible.

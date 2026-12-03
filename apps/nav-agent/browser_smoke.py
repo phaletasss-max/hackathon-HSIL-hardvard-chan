@@ -10,6 +10,7 @@ from benchmark import report
 from stress_eval import report as stress_report
 from compare_candidate import report as candidate_report
 from performance import measure
+from presentation import render as render_presentation
 
 OUT = Path("evidence")
 URL = "http://127.0.0.1:8765"
@@ -125,6 +126,26 @@ def main():
             assert narrow.evaluate("document.documentElement.scrollWidth <= innerWidth"), "320px impact overflow"
             narrow.screenshot(path=str(OUT/"narrow-320.png"),full_page=True)
             narrow.close()
+            # No external resources required by the presentation.
+            for lang in ("en","es"):
+                deck=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+                deck.on("pageerror",lambda error: errors.append(str(error)))
+                deck.route("**/*",lambda route: route.continue_() if route.request.url.startswith(URL+"/") or route.request.url.startswith("data:") else route.abort())
+                deck.goto(URL+"/present?lang="+lang)
+                expect(deck.locator("html")).to_have_attribute("lang",lang)
+                expect(deck.locator("#evidence tbody tr")).to_have_count(3)
+                assert deck.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
+                assert deck.locator("body").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(244, 249, 246)"
+                deck.screenshot(path=str(OUT/f"pitch-{lang}.png"),full_page=True)
+                deck.close()
+                offline_path=(OUT/f"rutasana-pitch-{lang}.html").resolve()
+                offline_path.write_text(render_presentation(lang,offline=True),encoding="utf-8")
+                offline=browser.new_page(viewport={"width":320,"height":720},reduced_motion="reduce",offline=True)
+                offline.goto(offline_path.as_uri())
+                expect(offline.locator("#evidence tbody tr")).to_have_count(3)
+                assert offline.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
+                assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth"), "offline deck overflow"
+                offline.close()
             assert not errors, errors
             browser.close()
         (OUT/"benchmark.json").write_text(json.dumps(report(),ensure_ascii=False,indent=2),encoding="utf-8")

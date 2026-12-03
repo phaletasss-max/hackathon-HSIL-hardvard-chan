@@ -47,3 +47,6 @@ Las imágenes generadas son referencias conceptuales, no capturas de un producto
 
 ## Impact Lab
 Sección #impact y POST /api/impact: simulador de valor administrativo y costo operativo con supuestos ficticios editables. No utiliza métricas de precisión como tasas de éxito ni afirma resultados de pacientes. Ver [modelo y fórmulas](../../docs/rutasana-impact-model.md).
+
+## Presentación HSIL
+Abrir /present?lang=en o /present?lang=es. python export_presentation.py genera dos HTML autocontenidos en evidence/ con resultados calculados por la versión local. Los vínculos oficiales requieren conexión solo si se abren. La exportación no es una API viva. Ver docs/rutasana-demo-runbook.md.

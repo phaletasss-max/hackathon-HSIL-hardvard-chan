@@ -26,7 +26,7 @@ def test_offline_has_no_live_resource_dependencies(lang):
     assert 'src="data:image/webp;base64,' in html
     assert "<script" not in html
     assert not re.search(r'(?:src|href)="(?:/assets|/api)',html)
-    assert "0/30" not in html  # metric is abstention, not false acceptance
+    assert "30/30 (100.0%)" in html  # abstention, not false acceptance
 
 def test_language_validation():
     r=c.get("/present",params={"lang":"PRIVATE_MARKER"})
