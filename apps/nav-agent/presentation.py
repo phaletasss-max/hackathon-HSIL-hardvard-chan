@@ -22,6 +22,7 @@ main{padding-top:28px;padding-bottom:50px}section{min-width:0;scroll-margin-top:
 
 /* Premium editorial refinement; native interaction, no JavaScript or network assets. */
 .language{background:#edf3ee;border:1px solid #d8e4dd;border-radius:10px;padding:3px;gap:3px}.language a{min-height:38px;padding:0 10px;font-size:12px;border-radius:7px}.language a[aria-current]{background:white;color:var(--deep);text-decoration:none;box-shadow:0 1px 5px #12382b16}.secondary-link{display:inline-flex;align-items:center;min-height:44px;margin-left:16px;color:#e5f6ee;font-size:13px;font-weight:650;text-underline-offset:4px}.hero-art{padding:16px}.case-stack{display:grid;gap:9px;margin-top:16px}.case{border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}.case[open]{background:#f6faf7;border-color:#a8cbbc}.case summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;min-height:56px;cursor:pointer;list-style:none}.case summary::-webkit-details-marker{display:none}.case summary b{display:block;font-size:15px;color:var(--ink)}.case summary small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.case-toggle{font-size:22px;color:var(--deep);line-height:1;flex:none}.case[open] .case-toggle{transform:rotate(45deg)}.case-body{padding:0 15px 14px;font-size:14px}.case-body p{margin-bottom:9px}.case-body .original{font-size:12px;color:var(--muted);padding-top:9px;border-top:1px solid var(--line)}.case-body .resource{font-weight:700}.result-card .muted{margin:7px 0;font-size:12px}.result-card h3{margin:10px 0 8px}@media(max-width:760px){.secondary-link{margin:9px 0 0;display:flex}.language{padding:3px}.language a{padding:0 8px}.case summary{padding:12px}.case-body{padding:0 12px 12px}}@media print{.secondary-link,.language{display:none}.case:not([open])>.case-body{display:block}}
+.brand{max-width:100%;min-width:0}.brand-logo{display:block;width:220px;max-width:100%;height:auto;object-fit:contain}@media(max-width:380px){.brand-logo{width:195px}}
 """
 CSP = "default-src 'none'; style-src 'sha256-"+base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()+"'; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 
@@ -37,6 +38,8 @@ def render(lang="en", offline=False):
     b=report()["retrieval"]
     impact=calculate(ImpactScenario(synthetic=True,monthly_tasks=1000,baseline_success_pct=60,proposed_success_pct=75,baseline_minutes=20,proposed_minutes=14,baseline_cost_pen=300,proposed_cost_pen=500))["delta"]
     image=base64.b64encode((Path(__file__).resolve().parent/"art"/"hero.webp").read_bytes()).decode()
+    logo=base64.b64encode((Path(__file__).resolve().parent/"art"/"brand-logo.webp").read_bytes()).decode()
+    icon=base64.b64encode((Path(__file__).resolve().parent/"art"/"brand-icon.webp").read_bytes()).decode()
     ids=("problem","solution","evidence","value","next")
     nav="".join(f'<a href="#{i}">{e(t)}</a>' for i,t in zip(ids,c["nav"]))
     rows=""
@@ -90,9 +93,9 @@ def render(lang="en", offline=False):
     steps="".join(f'<div><b>0{i+1}</b><span>{e(t)}</span></div>' for i,t in enumerate(stages))
     signals=[(str(b["in_scope"]+b["outside"]+data["baseline"]["in_scope_accuracy"]["n"]+data["baseline"]["outside_abstention"]["n"]),tr("Developer-authored synthetic cases","Casos sintéticos de desarrollo")),(f'{100*data["baseline"]["in_scope_accuracy"]["value"]:.1f}%',tr("V1 accuracy · 90-case challenge","Exactitud V1 · prueba de 90 casos")),("0",tr("External AI APIs in this prototype","APIs externas de IA en este prototipo"))]
     strip="".join(f'<div class="signal"><strong>{e(v)}</strong><small>{e(label)}</small></div>' for v,label in signals)
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(c['intro'])}"><title>RutaSana AI | HSIL 2027</title><style>{CSS}</style></head><body>
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(c['intro'])}"><title>RutaSana AI | HSIL 2027</title><link rel="icon" type="image/webp" href="data:image/webp;base64,{icon}"><style>{CSS}</style></head><body>
 <a class="skip" href="#main">{e(c['skip'])}</a>
-<header><div class="brand"><span class="brand-mark" aria-hidden="true">✚</span><span>RutaSana AI<small>ANDEAN HEALTH LAB</small></span></div><nav aria-label="{tr('Presentation','Presentación')}">{nav}{switch}</nav></header>
+<header><div class="brand"><img class="brand-logo" src="data:image/webp;base64,{logo}" width="420" height="119" alt="RutaSana AI — Andean Health Lab"></div><nav aria-label="{tr('Presentation','Presentación')}">{nav}{switch}</nav></header>
 <main id="main" tabindex="-1">
 <section class="hero"><div><span class="tag">HSIL 2027 / AREQUIPA, PERÚ</span><h1>{e(c['title'])}</h1><p>{e(c['intro'])}</p>{live}<a class="secondary-link" href="#solution">{tr("Explore the product","Explorar el producto")} ↓</a><small class="hero-note">{tr('Research only · No clinical advice · No real patient data','Solo investigación · Sin consejo clínico · Sin datos reales de pacientes')}</small></div><div class="hero-art"><div class="art-caption"><span>RUTASANA / 01</span><span>{tr('CARE NAVIGATION','NAVEGACIÓN SANITARIA')}</span></div><img width="320" height="180" alt="" src="data:image/webp;base64,{image}"><div class="art-route"><span>SIS</span><span>{tr('Local AI','IA local')}</span><span>{tr('Official source','Fuente oficial')}</span></div></div></section>
 <div class="signal-strip" aria-label="{tr('Prototype at a glance','Prototipo en cifras')}">{strip}</div>

@@ -30,6 +30,8 @@ def bundle_files():
     return {
         "rutasana-pitch-en.html":render("en",offline=True).encode(),
         "rutasana-pitch-es.html":render("es",offline=True).encode(),
+        "brand-logo.webp":(Path(__file__).resolve().parent/"art"/"brand-logo.webp").read_bytes(),
+        "brand-icon.webp":(Path(__file__).resolve().parent/"art"/"brand-icon.webp").read_bytes(),
         "benchmark.json":encoded(smoke()),
         "challenge.json":encoded(challenge()),
         "candidate-comparison.json":encoded(comparison()),

@@ -43,7 +43,7 @@ def measure(base="http://127.0.0.1:8765", repeats=40):
         times=[t for t,_ in samples]
         results[name]={"n":repeats,"median_ms":round(median(times),3),"p95_ms":round(percentile(times,.95),3),
                        "max_ms":round(max(times),3),"body_bytes":samples[0][1],"errors":0}
-    assets={path:request(base,path)[1] for path in ("/","/assets/site.css","/assets/site.js","/assets/hero.webp","/assets/concept.webp")}
+    assets={path:request(base,path)[1] for path in ("/","/assets/site.css","/assets/site.js","/assets/hero.webp","/assets/concept.webp","/assets/brand-logo.webp","/assets/brand-icon.webp")}
     return {"method":"warm-sequential-loopback-http","python":platform.python_version(),"platform":platform.system(),
             "warmups_per_endpoint":5,"concurrency":1,"endpoints":results,
             "initial_asset_bytes":assets,"total_asset_bytes":sum(assets.values()),

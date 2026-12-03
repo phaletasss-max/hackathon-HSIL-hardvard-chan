@@ -118,3 +118,12 @@ from presentation import render as render_presentation, CSP as PRESENTATION_CSP
 @app.get("/present", response_class=HTMLResponse, include_in_schema=False)
 def present(lang: Literal["en","es"]="en"):
     return HTMLResponse(render_presentation(lang),headers={"Content-Security-Policy":PRESENTATION_CSP})
+
+
+@app.get("/assets/brand-logo.webp", include_in_schema=False)
+def brand_logo():
+    return FileResponse(ART_ROOT / "brand-logo.webp", media_type="image/webp")
+
+@app.get("/assets/brand-icon.webp", include_in_schema=False)
+def brand_icon():
+    return FileResponse(ART_ROOT / "brand-icon.webp", media_type="image/webp")

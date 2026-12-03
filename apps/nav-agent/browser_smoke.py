@@ -36,7 +36,7 @@ def main():
             desktop.keyboard.press("Enter")
             expect(desktop.locator("#main")).to_be_focused()
             expect(desktop.locator("#metrics .metric")).to_have_count(3)
-            for selector in [".art-hero img", ".concept-art img"]:
+            for selector in [".brand-logo", ".art-hero img", ".concept-art img"]:
                 img=desktop.locator(selector)
                 img.scroll_into_view_if_needed()
                 expect(img).to_be_visible()
@@ -133,6 +133,7 @@ def main():
                 deck.route("**/*",lambda route: route.continue_() if route.request.url.startswith(URL+"/") or route.request.url.startswith("data:") else route.abort())
                 deck.goto(URL+"/present?lang="+lang)
                 expect(deck.locator("html")).to_have_attribute("lang",lang)
+                assert deck.locator(".brand-logo").evaluate("(el)=>el.complete && el.naturalWidth==420")
                 expect(deck.locator("#evidence tbody tr")).to_have_count(3)
                 assert deck.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
                 assert deck.locator("body").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(248, 250, 247)"
@@ -156,6 +157,7 @@ def main():
                 offline=browser.new_page(viewport={"width":320,"height":720},reduced_motion="reduce",offline=True)
                 offline.goto(offline_path.as_uri())
                 expect(offline.locator("#evidence tbody tr")).to_have_count(3)
+                assert offline.locator(".brand-logo").evaluate("(el)=>el.complete && el.naturalWidth==420")
                 assert offline.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth"), "offline deck overflow"
                 offline.locator("#case-quechua summary").click()
