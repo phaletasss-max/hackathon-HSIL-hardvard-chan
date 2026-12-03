@@ -34,3 +34,11 @@ def test_local_artwork():
     assert "img-src 'self'" in home.headers["content-security-policy"]
     assert '/assets/hero.webp' in home.text and '/assets/concept.webp' in home.text
     assert 'class="journey"' in home.text
+
+def test_guided_route_and_reset():
+    home=client.get("/").text
+    for marker in ("step-insurance", "step-need", "step-result", "route-steps", "reset-demo", "result-technical"):
+        assert f'id="{marker}"' in home
+    js=client.get("/assets/site.js").text
+    assert "AbortController" in js and "requestVersion" in js
+    assert "routeCopy" in js and "removeAttribute('href')" in js
