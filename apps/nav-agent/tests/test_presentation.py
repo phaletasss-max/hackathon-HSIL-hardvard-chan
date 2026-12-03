@@ -64,3 +64,12 @@ def test_motion_is_local_and_optional():
     assert "prefers-reduced-motion" in CSS and "animation-timeline:view()" in CSS
     assert "<script" not in render("es",offline=True)
     assert 'class="motion-progress"' in c.get("/").text
+
+@pytest.mark.parametrize("lang",["en","es"])
+def test_architecture_separates_current_and_future(lang):
+    for offline in (True,False):
+        html=render(lang,offline=offline)
+        assert 'id="architecture"' in html and 'href="#architecture"' in html
+        assert html.count('class="arch-node"')==5
+        assert "ScopeGate v2" in html and "RAG + LLM" in html and "ClinShield" in html
+        assert ("not active in demo" if lang=="en" else "no activa en la demo") in html

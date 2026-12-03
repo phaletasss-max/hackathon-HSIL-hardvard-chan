@@ -1,0 +1,3 @@
+# Visual system architecture
+
+The bilingual presentation now distinguishes the five implemented conceptual stages from three research roadmap components. The diagram uses native details, readable text and CSS scroll animation; it works without JavaScript in the offline edition. It is not a trace of model execution. Urgency and unvalidated language bypass retrieval; an abstention does not produce an administrative source. ScopeGate v2, proposed RAG/LLM and separate ClinShield are explicitly not part of the current production demo. No backend or model behavior changed. Review screenshots with the team before the pitch.

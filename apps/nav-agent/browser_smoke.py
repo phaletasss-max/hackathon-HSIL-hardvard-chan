@@ -141,6 +141,11 @@ def main():
                 assert deck.locator(".hero").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(7, 45, 41)"
                 assert deck.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 expect(deck.locator(".case")).to_have_count(4)
+                expect(deck.locator(".arch-node")).to_have_count(5)
+                deck.locator("#arch-node-3 summary").click()
+                expect(deck.locator("#arch-node-3 p")).to_be_visible()
+                deck.locator("#architecture").screenshot(path=str(OUT/f"architecture-{lang}.png"))
+                deck.locator("#arch-node-3 summary").click()
                 deck.locator("#case-urgent summary").click()
                 expect(deck.locator("#case-urgent")).to_have_attribute("open","")
                 expect(deck.locator("#case-urgent .case-body")).to_be_visible()
@@ -160,13 +165,16 @@ def main():
                 assert offline.locator(".brand-logo").evaluate("(el)=>el.complete && el.naturalWidth==420")
                 assert offline.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth"), "offline deck overflow"
+                offline.locator("#arch-node-2 summary").click()
+                expect(offline.locator("#arch-node-2 p")).to_be_visible()
+                assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 offline.locator("#case-quechua summary").click()
                 expect(offline.locator("#case-quechua .case-body")).to_be_visible()
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 offline.screenshot(path=str(OUT/f"pitch-mobile-{lang}.png"),full_page=True)
                 offline.close()
             # Test animated navigation separately from the reduced-motion screenshots.
-            for path,section in (("/", "impact"),("/present?lang=en","evidence")):
+            for path,section in (("/", "impact"),("/present?lang=en","architecture")):
                 animated=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="no-preference")
                 animated.on("pageerror",lambda error: errors.append(str(error)))
                 animated.goto(URL+path)
