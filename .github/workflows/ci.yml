@@ -28,6 +28,7 @@ jobs:
         run: |
           python benchmark.py
           python stress_eval.py
+          python compare_candidate.py
   browser:
     runs-on: ubuntu-latest
     defaults:
