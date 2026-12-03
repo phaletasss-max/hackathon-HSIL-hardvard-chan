@@ -20,3 +20,6 @@ Recrear cubo con bordes biselados y cruz blanca, tres órbitas delgadas, nodos c
 
 ## Criterios de aceptación
 Imágenes locales cargan sin errores, controles reales accesibles, panel de métricas sigue consultando API, no overflow horizontal, no regresiones, semántica clara entre concepto y demo real.
+
+## Continuación local
+Se agregó apps/nav-agent/design/blender/build_scene.py (escena procedural), su README y apps/nav-agent/AGENTS.md para Codex. El script requiere Blender 4.2+ y aún no se ha ejecutado ni inspeccionado el render. No se requiere Blender para ejecutar FastAPI. Los resultados generados se ignoran hasta revisión. El flujo web incluye pasos administrativos orientativos, reinicio y cancelación de respuestas obsoletas, con detalle técnico separado. La demo sigue siendo ficticia.

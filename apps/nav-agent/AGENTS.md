@@ -1,0 +1,25 @@
+# Codex instructions — RutaSana AI
+
+Scope: apps/nav-agent only. Start from feature-rutasana-ai (or the latest reviewed develop branch if merged). Check git status and preserve user changes. Keep commits small, Conventional Commits; no push to main or deployment without team authorization.
+
+## Non-negotiables
+- Research demo, synthetic preset IDs only; never add patient records, DNI, medical free text, logging of input, tracking, or external AI calls without approved design and review.
+- Keep /api/demo, /api/metrics and /health contracts stable. Do not change benchmark labels to improve scores. Report limitations and actual computed results, not aspirational metrics.
+- No diagnosis, triage, medication advice, booking or coverage guarantees. Explicit simulated urgency and unvalidated Quechua must bypass model; never fake language support.
+- Preserve local assets, same-origin requests, CSP, no-store and safe textContent rendering. No innerHTML with external data.
+- Keep accessible native controls, large targets, keyboard focus, readable contrast, reduced motion, 390px layout and non-WebGL fallback. Separate patient-facing steps from research evidence.
+- Do not touch anemia-predictor or clinical-deidentifier without a separate scope.
+
+## Run
+Python 3.12, from apps/nav-agent:
+```sh
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+python benchmark.py
+uvicorn index:app --host 127.0.0.1 --port 8000
+```
+For browser tests: install requirements-browser.txt, run python -m playwright install chromium, then python browser_smoke.py. CI saves screenshots and benchmark JSON.
+For Blender: design/blender/README.md. Generated art is a reference; build_scene.py is a local starter, not yet visually verified. Do not execute rendering automatically in CI. Preserve low-resource fallback. Read ../../docs/rutasana-design-handoff.md and ../../docs/rutasana-validation.md.
+
+## Next scope
+Use Blender locally to refine the hero, optimize asset sizes, validate mobile and keyboard flows, and build a reviewed independent evaluation corpus. No Vercel projects or domains yet. Keep the README's research status honest.
