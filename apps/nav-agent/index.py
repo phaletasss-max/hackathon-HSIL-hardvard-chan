@@ -4,8 +4,10 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, HTMLResponse, Response, FileResponse
 from pydantic import BaseModel, Field, ConfigDict
+from request_guard import SyntheticRequestGuard
 
-app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.1.0")
+app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.3.0")
+app.add_middleware(SyntheticRequestGuard)
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
@@ -18,6 +20,8 @@ async def no_store(request: Request, call_next):
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
 
 
