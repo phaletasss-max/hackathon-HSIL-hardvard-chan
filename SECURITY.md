@@ -1,0 +1,3 @@
+# Security and research data
+
+Synthetic-only repository. Do not submit actual clinical records or credentials to any demo. No persistence or external inference in Phase 0. Do not expose public demo endpoints to clinical workflows. Before any pilot: lawful basis and consent when applicable, controller/processor responsibilities, purpose and minimization, access controls, encryption, retention/deletion, incident response, cross-border transfer assessment, vendor contracts, independent re-identification and clinical risk review. No HIPAA/GDPR certification is claimed. Report vulnerabilities privately to the repository owner. Never attach real records.
