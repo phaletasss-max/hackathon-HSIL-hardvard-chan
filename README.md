@@ -4,7 +4,7 @@
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Status](https://img.shields.io/badge/status-research%20prototype-orange) ![Data](https://img.shields.io/badge/data-synthetic%20only-green)
 
-Three independent research candidates for the [HSIL Hackathon 2027](https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/), April 16–17, 2027, Arequipa hub (Universidad Católica de Santa María). No finalist has been selected. We are not affiliated with or endorsed by Harvard.
+Three independent research candidates for the [HSIL Hackathon 2027](https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/), April 16–17, 2027, Arequipa hub (Universidad Católica de Santa María). RutaSana AI is the priority research candidate; final selection remains subject to evidence and team review. We are not affiliated with or endorsed by Harvard.
 
 ## Why southern Peru?
 
@@ -19,6 +19,10 @@ Three independent research candidates for the [HSIL Hackathon 2027](https://hsph
 | ![Access](https://img.shields.io/badge/01-access-00897b) [Navigation agent](apps/nav-agent/) · [Design](docs/idea-01-nav-agent.md) | Grounded bilingual insurance and referral guidance | Less administrative friction, safer escalation |
 | ![Prevention](https://img.shields.io/badge/02-prevention-b91c1c) [Anemia predictor](apps/anemia-predictor/) · [Design](docs/idea-02-anemia-predictor.md) | Prioritize CRED screening research | More timely screening, equitable outreach |
 | ![Trust](https://img.shields.io/badge/03-trust-2563eb) [Clinical de-identifier](apps/clinical-deidentifier/) · [Design](docs/idea-03-clinical-deidentifier.md) | Redact identifiers with an evidence report | Safer secondary use and lower manual workload |
+
+## Priority candidate — RutaSana AI
+
+[Web demo and evaluation](apps/nav-agent/) · [Evidence and metrics plan](docs/rutasana-validation.md). ClinShield remains a future privacy component and HemoAndes remains a separate research candidate. No real patient data or clinical decision-making.
 
 ## Architecture and development
 

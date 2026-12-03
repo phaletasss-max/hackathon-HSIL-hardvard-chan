@@ -1,0 +1,3 @@
+# Presenter mode and team chapter
+
+The bilingual presentation now includes seven chapters and a proposed five-workstream team section. No names, credentials or partner commitments are invented. Presenter mode is optional: previous/next buttons, chapter count and keyboard arrows while focus is inside the controls, Escape to exit. Ordinary scroll remains available. No forced fullscreen or scroll lock; no audio, external dependencies or automated timer. Offline HTML retains the team section and chapter links but not the JavaScript toolbar. Screenshots are produced by CI; visual review and timed rehearsal remain necessary.

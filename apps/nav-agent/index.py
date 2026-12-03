@@ -1,10 +1,13 @@
 from typing import Literal
+from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse, Response, FileResponse
 from pydantic import BaseModel, Field, ConfigDict
+from request_guard import SyntheticRequestGuard
 
-app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.1.0")
+app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.3.0")
+app.add_middleware(SyntheticRequestGuard)
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
@@ -15,6 +18,10 @@ async def validation_error(request: Request, exc: RequestValidationError):
 async def no_store(request: Request, call_next):
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
 
 
@@ -26,9 +33,30 @@ class Scenario(BaseModel):
     language: Literal["es", "qu"] = "es"
     urgent_example: bool
 
-@app.get("/")
+from web_ui import HTML, CSS, JS
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def home():
-    return {"demo": "RutaSana", "docs": "/docs", "synthetic_only": True}
+    return HTMLResponse(HTML, headers={"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+
+@app.get("/assets/site.css", include_in_schema=False)
+def stylesheet():
+    return Response(CSS, media_type="text/css")
+
+@app.get("/assets/site.js", include_in_schema=False)
+def script():
+    return Response(JS, media_type="application/javascript")
+
+# Fixed routes, no arbitrary path lookup. Local files are synthetic artwork.
+ART_ROOT = Path(__file__).resolve().parent / "art"
+
+@app.get("/assets/hero.webp", include_in_schema=False)
+def hero_art():
+    return FileResponse(ART_ROOT / "hero.webp", media_type="image/webp")
+
+@app.get("/assets/concept.webp", include_in_schema=False)
+def concept_art():
+    return FileResponse(ART_ROOT / "concept.webp", media_type="image/webp")
 
 @app.get("/health")
 def health():
@@ -43,3 +71,59 @@ def navigate(s: Scenario):
         return {"status": "abstain", "message_es": "Traducción pendiente de validación; solicitar apoyo de un intérprete.", "language_verified": False}
     links = {"SIS": "https://www.gob.pe/sis", "EsSalud": "https://www.essalud.gob.pe/", "private": "https://www.gob.pe/susalud"}
     return {"status": "administrative_example", "message_es": "Consultar al asegurador sobre establecimiento asignado y requisitos de referencia. No se ha verificado disponibilidad local.", "source": links[s.insurance], "district_verified": False, "clinical_assessment": False}
+
+# Phase 1: public-facing demo accepts only predefined synthetic scenarios.
+from benchmark import SCENARIOS, report
+from intent import resolve
+from source_registry import evidence, public_catalog
+
+class DemoScenario(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    synthetic: Literal[True]
+    scenario: Literal["coverage", "appointment", "referral", "facility", "outside", "quechua", "urgent"]
+    insurance: Literal["SIS", "EsSalud", "private"]
+
+@app.post("/api/demo")
+def demo(s: DemoScenario):
+    text, language, urgent = SCENARIOS[s.scenario]
+    result = resolve(text, s.insurance, language, urgent)
+    return {"scenario": s.scenario, "query": text, **result,
+            "evidence": evidence(s.insurance, result["intent"])}
+
+@app.get("/api/metrics")
+def metrics():
+    return report()
+
+
+@app.get("/api/metrics/challenge")
+def challenge_metrics():
+    from stress_eval import report as stress_report
+    return stress_report()
+
+
+@app.get("/api/sources")
+def sources():
+    return public_catalog()
+
+
+from impact import ImpactScenario, calculate
+
+@app.post("/api/impact")
+def impact_projection(s: ImpactScenario):
+    return calculate(s)
+
+
+from presentation import render as render_presentation, CSP as PRESENTATION_CSP
+
+@app.get("/present", response_class=HTMLResponse, include_in_schema=False)
+def present(lang: Literal["en","es"]="en"):
+    return HTMLResponse(render_presentation(lang),headers={"Content-Security-Policy":PRESENTATION_CSP})
+
+
+@app.get("/assets/brand-logo.webp", include_in_schema=False)
+def brand_logo():
+    return FileResponse(ART_ROOT / "brand-logo.webp", media_type="image/webp")
+
+@app.get("/assets/brand-icon.webp", include_in_schema=False)
+def brand_icon():
+    return FileResponse(ART_ROOT / "brand-icon.webp", media_type="image/webp")

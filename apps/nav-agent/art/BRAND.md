@@ -1,0 +1,3 @@
+# RutaSana AI brand assets
+
+User-approved generated logo, cropped and optimized from the supplied transparent PNG. `brand-logo.webp` (420 × 119, 3368 bytes) is the horizontal logo; `brand-icon.webp` (64 × 64, 952 bytes) is a crop of its original symbol. Both are transparent WebP derivatives, not editable vectors. The original 2172 × 724 PNG remains separate; retain it for high-resolution print and future Blender/Codex work. Use these derivatives in the website and bilingual offline presentation; use the square icon as favicon. The older logo.svg remains a historical draft. No institutional endorsement is implied.

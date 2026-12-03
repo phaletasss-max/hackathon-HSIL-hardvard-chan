@@ -24,3 +24,10 @@ models/
 *.pkl
 *.joblib
 .DS_Store
+
+# Generated synthetic test evidence
+apps/nav-agent/evidence/
+
+# Local Blender exports; commit reviewed optimized assets separately.
+apps/nav-agent/design/output/
+*.blend1
