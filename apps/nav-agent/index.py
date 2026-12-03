@@ -43,3 +43,22 @@ def navigate(s: Scenario):
         return {"status": "abstain", "message_es": "Traducción pendiente de validación; solicitar apoyo de un intérprete.", "language_verified": False}
     links = {"SIS": "https://www.gob.pe/sis", "EsSalud": "https://www.essalud.gob.pe/", "private": "https://www.gob.pe/susalud"}
     return {"status": "administrative_example", "message_es": "Consultar al asegurador sobre establecimiento asignado y requisitos de referencia. No se ha verificado disponibilidad local.", "source": links[s.insurance], "district_verified": False, "clinical_assessment": False}
+
+# Phase 1: public-facing demo accepts only predefined synthetic scenarios.
+from benchmark import SCENARIOS, report
+from intent import resolve
+
+class DemoScenario(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    synthetic: Literal[True]
+    scenario: Literal["coverage", "appointment", "referral", "facility", "outside", "quechua", "urgent"]
+    insurance: Literal["SIS", "EsSalud", "private"]
+
+@app.post("/api/demo")
+def demo(s: DemoScenario):
+    text, language, urgent = SCENARIOS[s.scenario]
+    return {"scenario": s.scenario, "query": text, **resolve(text, s.insurance, language, urgent)}
+
+@app.get("/api/metrics")
+def metrics():
+    return report()
