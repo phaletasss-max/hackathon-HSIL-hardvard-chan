@@ -53,3 +53,14 @@ def test_walkthrough_and_language_controls(lang):
     if lang=="en":
         assert "Explicitly simulated alarm" in html
         assert "draft translation" in html
+
+
+def test_motion_is_local_and_optional():
+    from motion import JS
+    r=c.get("/present")
+    digest=base64.b64encode(hashlib.sha256(JS.encode()).digest()).decode()
+    assert f"script-src 'sha256-{digest}'" in r.headers["content-security-policy"]
+    assert "<script>"+JS+"</script>" in r.text
+    assert "prefers-reduced-motion" in CSS and "animation-timeline:view()" in CSS
+    assert "<script" not in render("es",offline=True)
+    assert 'class="motion-progress"' in c.get("/").text

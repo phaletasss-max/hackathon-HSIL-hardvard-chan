@@ -165,6 +165,20 @@ def main():
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 offline.screenshot(path=str(OUT/f"pitch-mobile-{lang}.png"),full_page=True)
                 offline.close()
+            # Test animated navigation separately from the reduced-motion screenshots.
+            for path,section in (("/", "impact"),("/present?lang=en","evidence")):
+                animated=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="no-preference")
+                animated.on("pageerror",lambda error: errors.append(str(error)))
+                animated.goto(URL+path)
+                expect(animated.locator(".motion-progress")).to_be_visible()
+                animated.locator("header nav a[href='#"+section+"']").click()
+                expect(animated.locator("header nav a[href='#"+section+"']")).to_have_attribute("aria-current","location",timeout=10000)
+                assert animated.locator(".motion-progress").evaluate("(el)=>el.value>0")
+                assert animated.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                animated.emulate_media(reduced_motion="reduce")
+                expect(animated.locator(".motion-progress")).to_be_hidden()
+                assert animated.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=="auto"
+                animated.close()
             assert not errors, errors
             browser.close()
         (OUT/"benchmark.json").write_text(json.dumps(report(),ensure_ascii=False,indent=2),encoding="utf-8")
