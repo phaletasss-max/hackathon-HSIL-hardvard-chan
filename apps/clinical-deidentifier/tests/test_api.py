@@ -15,3 +15,11 @@ def test_api():
 
 def test_reject_real():
     assert c.post("/redact", json={"synthetic": False, "text": "demo"}).status_code == 422
+
+
+def test_validation_does_not_echo_input():
+    response = c.post("/redact", json={"synthetic": False, "unexpected": "SYNTHETIC_PRIVATE_MARKER"})
+    assert response.status_code == 422
+    assert "SYNTHETIC_PRIVATE_MARKER" not in response.text
+    assert response.headers["cache-control"] == "no-store"
+    assert c.get("/health").headers["cache-control"] == "no-store"

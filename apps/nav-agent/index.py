@@ -1,8 +1,22 @@
 from typing import Literal
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ConfigDict
 
 app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.1.0")
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # Never reflect raw invalid inputs or exception detail in the response.
+    return JSONResponse(status_code=422, content={"detail": "Invalid synthetic demo input."}, headers={"Cache-Control": "no-store"})
+
+@app.middleware("http")
+async def no_store(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
 
 class Scenario(BaseModel):
     model_config = ConfigDict(extra="forbid")
