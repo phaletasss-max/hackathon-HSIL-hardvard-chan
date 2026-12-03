@@ -1,0 +1,33 @@
+import hashlib
+import base64
+import re
+import pytest
+from fastapi.testclient import TestClient
+from index import app
+from presentation import render, CSS
+from compare_candidate import report
+
+c=TestClient(app)
+
+@pytest.mark.parametrize("lang",["en","es"])
+def test_live_deck(lang):
+    r=c.get("/present",params={"lang":lang})
+    assert r.status_code==200 and f'<html lang="{lang}">' in r.text
+    assert 'href="/#demo"' in r.text
+    digest=base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in r.headers["content-security-policy"]
+    m=report()["challenge"]["candidate"]["in_scope_accuracy"]
+    assert f'{m["k"]}/{m["n"]} ({100*m["value"]:.1f}%)' in r.text
+
+@pytest.mark.parametrize("lang",["en","es"])
+def test_offline_has_no_live_resource_dependencies(lang):
+    html=render(lang,offline=True)
+    assert 'href="/#demo"' not in html and 'href="/present' not in html
+    assert 'src="data:image/webp;base64,' in html
+    assert "<script" not in html
+    assert not re.search(r'(?:src|href)="(?:/assets|/api)',html)
+    assert "0/30" not in html  # metric is abstention, not false acceptance
+
+def test_language_validation():
+    r=c.get("/present",params={"lang":"PRIVATE_MARKER"})
+    assert r.status_code==422 and "PRIVATE_MARKER" not in r.text

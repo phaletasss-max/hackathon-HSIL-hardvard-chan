@@ -111,3 +111,10 @@ from impact import ImpactScenario, calculate
 @app.post("/api/impact")
 def impact_projection(s: ImpactScenario):
     return calculate(s)
+
+
+from presentation import render as render_presentation, CSP as PRESENTATION_CSP
+
+@app.get("/present", response_class=HTMLResponse, include_in_schema=False)
+def present(lang: Literal["en","es"]="en"):
+    return HTMLResponse(render_presentation(lang),headers={"Content-Security-Policy":PRESENTATION_CSP})
