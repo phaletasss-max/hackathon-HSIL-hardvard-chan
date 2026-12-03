@@ -3,7 +3,7 @@ import base64
 import hashlib
 from html import escape
 from pathlib import Path
-from benchmark import report
+from benchmark import report, SCENARIOS
 from compare_candidate import report as compare
 from impact import ImpactScenario, calculate
 from intent import resolve
@@ -20,6 +20,8 @@ main{padding-top:28px;padding-bottom:50px}section{min-width:0;scroll-margin-top:
 @media(max-width:1000px){header,main,footer{padding-left:28px;padding-right:28px}header{padding-top:12px;padding-bottom:12px}.hero{gap:25px;min-height:0}nav{gap:12px}.hero h1{font-size:clamp(42px,6.5vw,70px)}}@media(max-width:760px){header,main,footer{padding-left:16px;padding-right:16px}.hero,.split{grid-template-columns:minmax(0,1fr);gap:24px}.hero{padding:25px;min-height:0}.hero h1{font-size:clamp(40px,10vw,60px)}.hero p{font-size:17px}.hero-art{padding:13px}.signal-strip,.kpis{grid-template-columns:minmax(0,1fr)}.signal-strip{margin-bottom:30px}.signal{padding:16px 20px}.chapter{padding:32px 0}.route-line{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-panel,.result-card,.evidence-panel{padding:18px}.chart-line{grid-template-columns:23px minmax(0,1fr) 58px;gap:5px}th,td{padding:9px 6px;font-size:12px}.language{border:0;padding-left:0}.brand{font-size:22px}nav{gap:8px 13px}.art-route{justify-content:flex-start}.next-panel{padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header nav,.button,.skip{display:none}body{background:white}header,main,footer{padding:10px}section{break-inside:avoid;margin-bottom:14px}.hero,.next-panel{background:white;color:var(--ink);border:1px solid var(--line);min-height:0;padding:20px}.hero .tag,.hero p,.hero-note,.next-panel .tag,.next-panel p{color:var(--ink)}.hero img{max-width:300px}h1{font-size:44px}.chapter{padding:20px 0}.signal-strip{margin-bottom:15px}.hero-art{box-shadow:none}.chart-line svg{print-color-adjust:exact}}
 
+/* Premium editorial refinement; native interaction, no JavaScript or network assets. */
+.language{background:#edf3ee;border:1px solid #d8e4dd;border-radius:10px;padding:3px;gap:3px}.language a{min-height:38px;padding:0 10px;font-size:12px;border-radius:7px}.language a[aria-current]{background:white;color:var(--deep);text-decoration:none;box-shadow:0 1px 5px #12382b16}.secondary-link{display:inline-flex;align-items:center;min-height:44px;margin-left:16px;color:#e5f6ee;font-size:13px;font-weight:650;text-underline-offset:4px}.hero-art{padding:16px}.case-stack{display:grid;gap:9px;margin-top:16px}.case{border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}.case[open]{background:#f6faf7;border-color:#a8cbbc}.case summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;min-height:56px;cursor:pointer;list-style:none}.case summary::-webkit-details-marker{display:none}.case summary b{display:block;font-size:15px;color:var(--ink)}.case summary small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.case-toggle{font-size:22px;color:var(--deep);line-height:1;flex:none}.case[open] .case-toggle{transform:rotate(45deg)}.case-body{padding:0 15px 14px;font-size:14px}.case-body p{margin-bottom:9px}.case-body .original{font-size:12px;color:var(--muted);padding-top:9px;border-top:1px solid var(--line)}.case-body .resource{font-weight:700}.result-card .muted{margin:7px 0;font-size:12px}.result-card h3{margin:10px 0 8px}@media(max-width:760px){.secondary-link{margin:9px 0 0;display:flex}.language{padding:3px}.language a{padding:0 8px}.case summary{padding:12px}.case-body{padding:0 12px 12px}}@media print{.secondary-link,.language{display:none}.case:not([open])>.case-body{display:block}}
 """
 CSP = "default-src 'none'; style-src 'sha256-"+base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()+"'; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 
@@ -33,8 +35,6 @@ def render(lang="en", offline=False):
     def e(v):return escape(str(v),quote=True)
     data=compare()["challenge"]
     b=report()["retrieval"]
-    example=resolve("quiero comprobar mi afiliación","SIS")
-    source=evidence("SIS",example["intent"])[0]
     impact=calculate(ImpactScenario(synthetic=True,monthly_tasks=1000,baseline_success_pct=60,proposed_success_pct=75,baseline_minutes=20,proposed_minutes=14,baseline_cost_pen=300,proposed_cost_pen=500))["delta"]
     image=base64.b64encode((Path(__file__).resolve().parent/"art"/"hero.webp").read_bytes()).decode()
     ids=("problem","solution","evidence","value","next")
@@ -51,11 +51,41 @@ def render(lang="en", offline=False):
         charts+=f'<div class="chart-row"><h3>{e(label)}</h3>{lines}</div>'
     kpis="".join(f'<div class="kpi"><strong>{e(v)}</strong><small>{e(t)}</small></div>' for v,t in zip([f'{impact["expected_additional_resolved_tasks"]:+.0f}',f'{impact["task_hours_saved"]:+.0f} h',f'S/ {impact["incremental_operating_cost_pen"]:+}'],c["kpis"]))
     live=f'<a class="button" href="/#demo">{e(c["live"])}</a>' if not offline else f'<p class="warning">{e(c["offline"])}</p>'
-    switch=('<div class="language">'+''.join(f'<a href="/present?lang={code}" lang="{code}"'+(' aria-current="page"' if lang==code else '')+f'>{code.upper()}</a>' for code in ("es","en"))+'</div>' if not offline else "")
+    switch=('<div class="language" role="group" aria-label="'+e("Presentation language" if lang=="en" else "Idioma de presentación")+'">'+''.join(f'<a href="/present?lang={code}" lang="{code}" hreflang="{code}" aria-label="{label}"'+(' aria-current="page"' if lang==code else '')+f'>{label}</a>' for code,label in (("es","Español"),("en","English")))+'</div>' if not offline else "")
     src="https://www.oecd.org/es/publications/estudios-de-la-ocde-sobre-los-sistemas-de-salud-peru-2025_262a739e-es/full-report/access-and-quality-of-care-in-peru-s-healthcare-system_2304ea07.html"
     problem_stat=("In 2022, 32% first sought care at a SIS/EsSalud primary-care facility when they needed care. OECD 2025; not a navigation failure rate." if lang=="en" else "En 2022, el 32% acudió primero a atención primaria SIS/EsSalud cuando necesitó atención. OCDE 2025; no es una tasa de fallos de navegación.")
     en=lang=="en"
     def tr(english,spanish):return english if en else spanish
+    # Presentation translations describe preset results; they are not a multilingual intent model.
+    cases=[]
+    labels={
+        "coverage":tr("SIS affiliation","Afiliación SIS"),
+        "appointment":tr("Appointment request","Solicitud de cita"),
+        "urgent":tr("Simulated urgent scenario","Alarma explícita simulada"),
+        "quechua":tr("Unvalidated language","Idioma no validado"),
+    }
+    english_messages={
+        "coverage":"Consult the official insurer channel to check affiliation and coverage. No coverage has been verified by RutaSana.",
+        "appointment":"Consult the insurer or assigned facility about its appointment process. RutaSana does not book appointments.",
+        "urgent_example":"Explicitly simulated alarm: seek emergency care immediately.",
+        "abstain":"Quechua is not yet validated. Seek help from an interpreter.",
+    }
+    for key,insurance in (("coverage","SIS"),("appointment","EsSalud"),("urgent","SIS"),("quechua","SIS")):
+        query,language,urgent=SCENARIOS[key]
+        result=resolve(query,insurance,language,urgent)
+        refs=evidence(insurance,result["intent"])
+        state=tr("Administrative guidance","Orientación administrativa") if refs else tr("Human handoff","Derivación a personal autorizado")
+        # Preserve exact Spanish output as an inspectable source; use fixed reviewed-copy draft in English.
+        translated=english_messages.get(result["intent"]) if en else None
+        message=translated or result["message"]
+        message_lang="en" if translated else "es"
+        original=f'<p class="original" lang="es">{e(result["message"])}</p>' if translated else ""
+        link=""
+        if refs:
+            ref=refs[0]
+            link=f'<a class="resource" href="{e(ref["url"])}">{e(ref["publisher"])} ↗</a><p class="muted">{tr("Official source · Team review pending","Fuente oficial · Revisión del equipo pendiente")}</p>'
+        cases.append(f'<details class="case" id="case-{key}"'+(' open' if key=="coverage" else '')+f'><summary><span><small>{e(insurance)} · {e(state)}</small><b>{e(labels[key])}</b></span><span class="case-toggle" aria-hidden="true">+</span></summary><div class="case-body"><p lang="{message_lang}">{e(message)}</p>{link}{original}</div></details>')
+    demo_cards="".join(cases)
     stages=tr(["Insurance","Administrative need","Local intent model","Official pathway"],["Seguro","Necesidad administrativa","Modelo de intención local","Ruta oficial"])
     steps="".join(f'<div><b>0{i+1}</b><span>{e(t)}</span></div>' for i,t in enumerate(stages))
     signals=[(str(b["in_scope"]+b["outside"]+data["baseline"]["in_scope_accuracy"]["n"]+data["baseline"]["outside_abstention"]["n"]),tr("Developer-authored synthetic cases","Casos sintéticos de desarrollo")),(f'{100*data["baseline"]["in_scope_accuracy"]["value"]:.1f}%',tr("V1 accuracy · 90-case challenge","Exactitud V1 · prueba de 90 casos")),("0",tr("External AI APIs in this prototype","APIs externas de IA en este prototipo"))]
@@ -64,10 +94,10 @@ def render(lang="en", offline=False):
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header><div class="brand"><span class="brand-mark" aria-hidden="true">✚</span><span>RutaSana AI<small>ANDEAN HEALTH LAB</small></span></div><nav aria-label="{tr('Presentation','Presentación')}">{nav}{switch}</nav></header>
 <main id="main" tabindex="-1">
-<section class="hero"><div><span class="tag">HSIL 2027 / AREQUIPA, PERÚ</span><h1>{e(c['title'])}</h1><p>{e(c['intro'])}</p>{live}<small class="hero-note">{tr('Research only · No clinical advice · No real patient data','Solo investigación · Sin consejo clínico · Sin datos reales de pacientes')}</small></div><div class="hero-art"><div class="art-caption"><span>RUTASANA / 01</span><span>{tr('CARE NAVIGATION','NAVEGACIÓN SANITARIA')}</span></div><img width="320" height="180" alt="" src="data:image/webp;base64,{image}"><div class="art-route"><span>SIS</span><span>{tr('Local AI','IA local')}</span><span>{tr('Official source','Fuente oficial')}</span></div></div></section>
+<section class="hero"><div><span class="tag">HSIL 2027 / AREQUIPA, PERÚ</span><h1>{e(c['title'])}</h1><p>{e(c['intro'])}</p>{live}<a class="secondary-link" href="#solution">{tr("Explore the product","Explorar el producto")} ↓</a><small class="hero-note">{tr('Research only · No clinical advice · No real patient data','Solo investigación · Sin consejo clínico · Sin datos reales de pacientes')}</small></div><div class="hero-art"><div class="art-caption"><span>RUTASANA / 01</span><span>{tr('CARE NAVIGATION','NAVEGACIÓN SANITARIA')}</span></div><img width="320" height="180" alt="" src="data:image/webp;base64,{image}"><div class="art-route"><span>SIS</span><span>{tr('Local AI','IA local')}</span><span>{tr('Official source','Fuente oficial')}</span></div></div></section>
 <div class="signal-strip" aria-label="{tr('Prototype at a glance','Prototipo en cifras')}">{strip}</div>
 <section id="problem" class="chapter split"><div><span class="tag">01 / {tr('THE CHALLENGE','EL DESAFÍO')}</span><h2>{e(c['problem'])}</h2><p class="chapter-intro">{e(c['problem_text'])}</p></div><div class="stat-panel"><strong>32%</strong><p>{e(problem_stat)}</p><a class="source-link" href="{e(src)}">OECD — Peru Health System Review ↗</a></div></section>
-<section id="solution" class="chapter"><span class="tag">02 / {tr('THE PRODUCT','EL PRODUCTO')}</span><h2>{e(c['solution'])}</h2><p class="chapter-intro">{tr('A guided administrative journey with official sources and a clear option to abstain.','Un recorrido administrativo guiado, con fuentes oficiales y la capacidad de abstenerse.')}</p><div class="route-line">{steps}</div><div class="split"><div><h3>{tr('A working research prototype','Un prototipo de investigación funcional')}</h3><p>{tr('The current model matches predefined synthetic scenarios to administrative intents. It does not verify coverage, diagnose or book appointments.','El modelo actual relaciona escenarios sintéticos predefinidos con intenciones administrativas. No verifica cobertura, diagnostica ni reserva citas.')}</p>{live}</div><div class="result-card"><span class="snapshot">{e(c['snapshot'])}</span><h3>{tr('SIS affiliation','Afiliación SIS')}</h3><blockquote lang="es">{e(example['message'])}</blockquote><a href="{e(source['url'])}">{e(source['publisher'])} · {e(source['title'])} ↗</a><p class="muted">{tr('Team source review pending.','Revisión de fuentes por el equipo pendiente.')}</p></div></div></section>
+<section id="solution" class="chapter"><span class="tag">02 / {tr('THE PRODUCT','EL PRODUCTO')}</span><h2>{e(c['solution'])}</h2><p class="chapter-intro">{tr('A guided administrative journey with official sources and a clear option to abstain.','Un recorrido administrativo guiado, con fuentes oficiales y la capacidad de abstenerse.')}</p><div class="route-line">{steps}</div><div class="split"><div><h3>{tr('A working research prototype','Un prototipo de investigación funcional')}</h3><p>{tr('The current model matches predefined synthetic scenarios to administrative intents. It does not verify coverage, diagnose or book appointments.','El modelo actual relaciona escenarios sintéticos predefinidos con intenciones administrativas. No verifica cobertura, diagnostica ni reserva citas.')}</p>{live}</div><div class="result-card"><span class="snapshot">{tr("PRODUCT WALKTHROUGH","RECORRIDO DEL PRODUCTO")}</span><h3>{tr("Explore four synthetic cases","Explora cuatro escenarios ficticios")}</h3><p class="muted">{tr("Computed preset snapshots. English explanatory copy is a draft translation; the intent engine uses Spanish. Expand a case to inspect the result.","Instantáneas de casos predefinidos calculadas por el motor local. Abre un escenario para ver el resultado.")}</p><div class="case-stack">{demo_cards}</div></div></div></section>
 <section id="evidence" class="chapter"><span class="tag">03 / {tr('EVIDENCE','EVIDENCIA')}</span><h2>{e(c['evidence'])}</h2><p class="chapter-intro">{tr('Initial benchmark','Benchmark inicial')}: {b['correct_in_scope']}/{b['in_scope']} · {tr('Challenge: 90 synthetic cases','Prueba de estrés: 90 casos sintéticos')}</p><div class="evidence-panel"><div class="chart-legend"><span><i class="swatch v1"></i>{e(c['v1'])}</span><span><i class="swatch v2"></i>{e(c['v2'])}</span></div><div class="chart">{charts}</div><div class="table-wrap"><table><thead><tr><th scope="col">{e(c['metric'])}</th><th scope="col">{e(c['v1'])}</th><th scope="col">{e(c['v2'])}</th></tr></thead><tbody>{rows}</tbody></table></div><p class="warning">{e(c['warning'])}</p></div></section>
 <section id="value" class="chapter"><span class="tag">04 / {tr('POTENTIAL VALUE','VALOR POTENCIAL')}</span><h2>{e(c['value'])}</h2><p class="chapter-intro">{e(c['value_note'])}</p><div class="kpis">{kpis}</div><p class="muted">{tr('Illustrative scenario, not observed savings or clinical impact.','Escenario ilustrativo, no ahorro observado ni impacto clínico.')}</p></section>
 <section id="next" class="next-panel"><span class="tag">05 / {tr('THE NEXT MILESTONE','EL PRÓXIMO HITO')}</span><h2>{e(c['next'])}</h2><p>{e(c['next_text'])}</p>{live}</section>

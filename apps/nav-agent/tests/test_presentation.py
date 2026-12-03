@@ -40,3 +40,16 @@ def test_editorial_layout(lang):
     assert html.count('class="chart-row"')==3
     assert html.count('class="chart-line"')==6
     assert 'aria-current="page"' in html
+
+@pytest.mark.parametrize("lang",["en","es"])
+def test_walkthrough_and_language_controls(lang):
+    html=render(lang)
+    assert html.count('class="case"')==4
+    assert 'id="case-urgent"' in html and 'id="case-quechua"' in html
+    assert 'href="/present?lang=es" lang="es" hreflang="es"' in html
+    assert 'href="/present?lang=en" lang="en" hreflang="en"' in html
+    assert 'aria-label="Español"' in html and 'aria-label="English"' in html
+    assert 'class="case-stack"' in render(lang,offline=True)
+    if lang=="en":
+        assert "Explicitly simulated alarm" in html
+        assert "draft translation" in html

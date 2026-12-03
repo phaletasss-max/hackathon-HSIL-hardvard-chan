@@ -139,6 +139,15 @@ def main():
                 expect(deck.locator(".chart-row")).to_have_count(3)
                 assert deck.locator(".hero").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(7, 45, 41)"
                 assert deck.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                expect(deck.locator(".case")).to_have_count(4)
+                deck.locator("#case-urgent summary").click()
+                expect(deck.locator("#case-urgent")).to_have_attribute("open","")
+                expect(deck.locator("#case-urgent .case-body")).to_be_visible()
+                expect(deck.locator("#case-urgent .resource")).to_have_count(0)
+                deck.locator("#case-urgent summary").click()
+                deck.locator(".language a[lang=es]").click()
+                expect(deck.locator("html")).to_have_attribute("lang","es")
+                deck.goto(URL+"/present?lang="+lang)
                 deck.screenshot(path=str(OUT/f"pitch-hero-{lang}.png"))
                 deck.screenshot(path=str(OUT/f"pitch-{lang}.png"),full_page=True)
                 deck.close()
@@ -149,6 +158,9 @@ def main():
                 expect(offline.locator("#evidence tbody tr")).to_have_count(3)
                 assert offline.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth"), "offline deck overflow"
+                offline.locator("#case-quechua summary").click()
+                expect(offline.locator("#case-quechua .case-body")).to_be_visible()
+                assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 offline.screenshot(path=str(OUT/f"pitch-mobile-{lang}.png"),full_page=True)
                 offline.close()
             assert not errors, errors
