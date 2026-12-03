@@ -104,3 +104,10 @@ def challenge_metrics():
 @app.get("/api/sources")
 def sources():
     return public_catalog()
+
+
+from impact import ImpactScenario, calculate
+
+@app.post("/api/impact")
+def impact_projection(s: ImpactScenario):
+    return calculate(s)

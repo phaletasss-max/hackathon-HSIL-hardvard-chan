@@ -2,7 +2,7 @@
 from starlette.responses import JSONResponse
 
 MAX_BODY = 2048
-GUARDED_PATHS = frozenset({"/api/demo", "/navigate"})
+GUARDED_PATHS = frozenset({"/api/demo", "/navigate", "/api/impact"})
 class SyntheticRequestGuard:
     def __init__(self, app):
         self.app=app
