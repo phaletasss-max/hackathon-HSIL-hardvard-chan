@@ -44,3 +44,6 @@ Ver [métricas y rúbrica HSIL](../../docs/rutasana-validation.md). El benchmark
 ## Dirección visual y transición a Blender/Codex
 
 Las imágenes generadas son referencias conceptuales, no capturas de un producto clínico. Se incluyen vistas previas WebP pequeñas en art/hero.webp y art/concept.webp. La web las sirve localmente; los controles interactivos siguen siendo HTML y nunca están incrustados en una imagen. Para reemplazarlas con renders de mayor calidad, conservar nombres y rutas y actualizar las dimensiones intrínsecas en web_ui.py. Ver [handoff de diseño](../../docs/rutasana-design-handoff.md).
+
+## Impact Lab
+Sección #impact y POST /api/impact: simulador de valor administrativo y costo operativo con supuestos ficticios editables. No utiliza métricas de precisión como tasas de éxito ni afirma resultados de pacientes. Ver [modelo y fórmulas](../../docs/rutasana-impact-model.md).
