@@ -24,3 +24,13 @@ def test_security_headers():
     assert r.headers["cache-control"]=="no-store"
     assert r.headers["x-content-type-options"]=="nosniff"
     assert r.headers["referrer-policy"]=="no-referrer"
+
+def test_local_artwork():
+    for path in ("/assets/hero.webp", "/assets/concept.webp"):
+        r=client.get(path)
+        assert r.status_code==200 and r.headers["content-type"]=="image/webp"
+        assert r.content[:4]==b"RIFF" and r.content[8:12]==b"WEBP"
+    home=client.get("/")
+    assert "img-src 'self'" in home.headers["content-security-policy"]
+    assert '/assets/hero.webp' in home.text and '/assets/concept.webp' in home.text
+    assert 'class="journey"' in home.text

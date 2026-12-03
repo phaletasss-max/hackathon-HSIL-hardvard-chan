@@ -1,7 +1,8 @@
 from typing import Literal
+from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, HTMLResponse, Response
+from fastapi.responses import JSONResponse, HTMLResponse, Response, FileResponse
 from pydantic import BaseModel, Field, ConfigDict
 
 app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.1.0")
@@ -32,7 +33,7 @@ from web_ui import HTML, CSS, JS
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def home():
-    return HTMLResponse(HTML, headers={"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+    return HTMLResponse(HTML, headers={"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
 
 @app.get("/assets/site.css", include_in_schema=False)
 def stylesheet():
@@ -41,6 +42,17 @@ def stylesheet():
 @app.get("/assets/site.js", include_in_schema=False)
 def script():
     return Response(JS, media_type="application/javascript")
+
+# Fixed routes, no arbitrary path lookup. Local files are synthetic artwork.
+ART_ROOT = Path(__file__).resolve().parent / "art"
+
+@app.get("/assets/hero.webp", include_in_schema=False)
+def hero_art():
+    return FileResponse(ART_ROOT / "hero.webp", media_type="image/webp")
+
+@app.get("/assets/concept.webp", include_in_schema=False)
+def concept_art():
+    return FileResponse(ART_ROOT / "concept.webp", media_type="image/webp")
 
 @app.get("/health")
 def health():

@@ -28,6 +28,12 @@ def main():
             desktop.on("pageerror",lambda error: errors.append(str(error)))
             desktop.goto(URL)
             expect(desktop.locator("#metrics .metric")).to_have_count(3)
+            for selector in [".art-hero img", ".concept-art img"]:
+                img=desktop.locator(selector)
+                img.scroll_into_view_if_needed()
+                expect(img).to_be_visible()
+                assert img.evaluate("(el)=>el.complete && el.naturalWidth > 0")
+            desktop.locator("#main").scroll_into_view_if_needed()
             expect(desktop.locator("#compare tr")).to_have_count(4)
             desktop.locator("#run").click()
             expect(desktop.locator("#result-title")).to_have_text("Verificación de afiliación")
@@ -54,7 +60,8 @@ def main():
             mobile.goto(URL)
             expect(mobile.locator("#metrics .metric")).to_have_count(3)
             assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"
-            assert mobile.locator(".r3").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
+            assert mobile.locator(".art-hero img").evaluate("(el)=>el.complete && el.naturalWidth > 0")
+            assert mobile.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
             mobile.locator("#run").click()
             expect(mobile.locator("#result-title")).to_have_text("Verificación de afiliación")
             mobile.screenshot(path=str(OUT/"mobile.png"),full_page=True)

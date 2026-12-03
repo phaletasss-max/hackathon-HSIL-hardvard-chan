@@ -40,3 +40,7 @@ Stack: Python (libre y portable), FastAPI (OpenAPI y despliegue serverless sin s
 
 ## Validación
 Ver [métricas y rúbrica HSIL](../../docs/rutasana-validation.md). El benchmark de 30 frases sintéticas de desarrollo no es independiente ni clínico. Las métricas se calculan al consultar /api/metrics. Los controles de alarma solo validan una bandera simulada. La interfaz emplea HTML/CSS/JS sin CDN, sin rastreadores ni dependencias frontend, con movimiento reducido y controles nativos. No publicar ni habilitar datos reales sin revisión.
+
+## Dirección visual y transición a Blender/Codex
+
+Las imágenes generadas son referencias conceptuales, no capturas de un producto clínico. Se incluyen vistas previas WebP pequeñas en art/hero.webp y art/concept.webp. La web las sirve localmente; los controles interactivos siguen siendo HTML y nunca están incrustados en una imagen. Para reemplazarlas con renders de mayor calidad, conservar nombres y rutas y actualizar las dimensiones intrínsecas en web_ui.py. Ver [handoff de diseño](../../docs/rutasana-design-handoff.md).
