@@ -95,8 +95,8 @@ def render(lang="en", offline=False):
     steps="".join(f'<div><b>0{i+1}</b><span>{e(t)}</span></div>' for i,t in enumerate(stages))
     signals=[(str(b["in_scope"]+b["outside"]+data["baseline"]["in_scope_accuracy"]["n"]+data["baseline"]["outside_abstention"]["n"]),tr("Developer-authored synthetic cases","Casos sintéticos de desarrollo")),(f'{100*data["baseline"]["in_scope_accuracy"]["value"]:.1f}%',tr("V1 accuracy · 90-case challenge","Exactitud V1 · prueba de 90 casos")),("0",tr("External AI APIs in this prototype","APIs externas de IA en este prototipo"))]
     strip="".join(f'<div class="signal"><strong>{e(v)}</strong><small>{e(label)}</small></div>' for v,label in signals)
-    motion_bar=\'<progress class="motion-progress" max="100" value="0" hidden aria-hidden="true"></progress>\' if not offline else ""
-    motion_script=f\'<script>{MOTION_JS}</script>\' if not offline else ""
+    motion_bar='<progress class="motion-progress" max="100" value="0" hidden aria-hidden="true"></progress>' if not offline else ""
+    motion_script=f'<script>{MOTION_JS}</script>' if not offline else ""
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(c['intro'])}"><title>RutaSana AI | HSIL 2027</title><link rel="icon" type="image/webp" href="data:image/webp;base64,{icon}"><style>{CSS}</style></head><body>
 {motion_bar}<a class="skip" href="#main">{e(c['skip'])}</a>
 <header><div class="brand"><img class="brand-logo" src="data:image/webp;base64,{logo}" width="420" height="119" alt="RutaSana AI — Andean Health Lab"></div><nav aria-label="{tr('Presentation','Presentación')}">{nav}{switch}</nav></header>
