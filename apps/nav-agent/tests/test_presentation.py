@@ -31,3 +31,12 @@ def test_offline_has_no_live_resource_dependencies(lang):
 def test_language_validation():
     r=c.get("/present",params={"lang":"PRIVATE_MARKER"})
     assert r.status_code==422 and "PRIVATE_MARKER" not in r.text
+
+@pytest.mark.parametrize("lang",["en","es"])
+def test_editorial_layout(lang):
+    html=render(lang)
+    for marker in ('class="hero-art"','class="signal-strip"','class="route-line"','class="evidence-panel"','class="next-panel"'):
+        assert marker in html
+    assert html.count('class="chart-row"')==3
+    assert html.count('class="chart-line"')==6
+    assert 'aria-current="page"' in html

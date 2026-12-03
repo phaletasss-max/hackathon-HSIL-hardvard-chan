@@ -135,7 +135,11 @@ def main():
                 expect(deck.locator("html")).to_have_attribute("lang",lang)
                 expect(deck.locator("#evidence tbody tr")).to_have_count(3)
                 assert deck.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
-                assert deck.locator("body").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(244, 249, 246)"
+                assert deck.locator("body").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(248, 250, 247)"
+                expect(deck.locator(".chart-row")).to_have_count(3)
+                assert deck.locator(".hero").evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(7, 45, 41)"
+                assert deck.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                deck.screenshot(path=str(OUT/f"pitch-hero-{lang}.png"))
                 deck.screenshot(path=str(OUT/f"pitch-{lang}.png"),full_page=True)
                 deck.close()
                 offline_path=(OUT/f"rutasana-pitch-{lang}.html").resolve()
@@ -145,6 +149,7 @@ def main():
                 expect(offline.locator("#evidence tbody tr")).to_have_count(3)
                 assert offline.locator(".hero img").evaluate("(el)=>el.complete && el.naturalWidth>0")
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth"), "offline deck overflow"
+                offline.screenshot(path=str(OUT/f"pitch-mobile-{lang}.png"),full_page=True)
                 offline.close()
             assert not errors, errors
             browser.close()
