@@ -24,3 +24,6 @@ models/
 *.pkl
 *.joblib
 .DS_Store
+
+# Generated synthetic test evidence
+apps/nav-agent/evidence/

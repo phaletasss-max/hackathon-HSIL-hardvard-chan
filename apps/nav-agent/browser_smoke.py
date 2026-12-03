@@ -1,0 +1,70 @@
+"""Real Chromium smoke tests; never enters patient information."""
+from pathlib import Path
+import json
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+from playwright.sync_api import sync_playwright, expect
+from benchmark import report
+
+OUT = Path("evidence")
+URL = "http://127.0.0.1:8765"
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    server = subprocess.Popen([sys.executable, "-m", "uvicorn", "index:app", "--host", "127.0.0.1", "--port", "8765", "--no-access-log"])
+    try:
+        for _ in range(80):
+            try:
+                with urlopen(URL+"/health",timeout=1) as r:
+                    if r.status==200: break
+            except OSError: time.sleep(.25)
+        else: raise RuntimeError("Server not ready")
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            errors=[]
+            desktop=browser.new_page(viewport={"width":1440,"height":1000},reduced_motion="reduce")
+            desktop.on("pageerror",lambda error: errors.append(str(error)))
+            desktop.goto(URL)
+            expect(desktop.locator("#metrics .metric")).to_have_count(3)
+            expect(desktop.locator("#compare tr")).to_have_count(4)
+            desktop.locator("#run").click()
+            expect(desktop.locator("#result-title")).to_have_text("Verificación de afiliación")
+            expect(desktop.locator("#result-source")).to_have_attribute("href","https://www.gob.pe/sis")
+            desktop.locator("#insurance").select_option("EsSalud")
+            desktop.locator("#scenario").select_option("referral")
+            desktop.locator("#run").click()
+            expect(desktop.locator("#result-title")).to_have_text("Referencia sanitaria")
+            expect(desktop.locator("#result-source")).to_have_attribute("href","https://www.essalud.gob.pe/")
+            desktop.locator("#scenario").select_option("urgent")
+            desktop.locator("#run").click()
+            expect(desktop.locator("#result-title")).to_have_text("Alarma simulada")
+            expect(desktop.locator("#result-source")).to_be_hidden()
+            desktop.locator("#scenario").select_option("quechua")
+            desktop.locator("#run").click()
+            expect(desktop.locator("#result-title")).to_have_text("Necesita revisión humana")
+            desktop.locator("#scenario").select_option("coverage")
+            desktop.locator("#insurance").select_option("SIS")
+            desktop.locator("#run").click()
+            expect(desktop.locator("#result-title")).to_have_text("Verificación de afiliación")
+            desktop.screenshot(path=str(OUT/"desktop.png"),full_page=True)
+            mobile=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
+            mobile.on("pageerror",lambda error: errors.append(str(error)))
+            mobile.goto(URL)
+            expect(mobile.locator("#metrics .metric")).to_have_count(3)
+            assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"
+            assert mobile.locator(".r3").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
+            mobile.locator("#run").click()
+            expect(mobile.locator("#result-title")).to_have_text("Verificación de afiliación")
+            mobile.screenshot(path=str(OUT/"mobile.png"),full_page=True)
+            assert not errors, errors
+            browser.close()
+        (OUT/"benchmark.json").write_text(json.dumps(report(),ensure_ascii=False,indent=2),encoding="utf-8")
+        print("Browser smoke: desktop/mobile, live metrics, insurance sources, escalation, abstention, reduced motion, overflow and JS errors: PASS")
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+
+if __name__=="__main__":
+    main()
