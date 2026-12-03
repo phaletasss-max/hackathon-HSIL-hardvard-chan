@@ -1,7 +1,7 @@
 from typing import Literal
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse, Response
 from pydantic import BaseModel, Field, ConfigDict
 
 app = FastAPI(title="RutaSana — synthetic navigation demo", version="0.1.0")
@@ -15,6 +15,8 @@ async def validation_error(request: Request, exc: RequestValidationError):
 async def no_store(request: Request, call_next):
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
     return response
 
 
@@ -26,9 +28,19 @@ class Scenario(BaseModel):
     language: Literal["es", "qu"] = "es"
     urgent_example: bool
 
-@app.get("/")
+from web_ui import HTML, CSS, JS
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def home():
-    return {"demo": "RutaSana", "docs": "/docs", "synthetic_only": True}
+    return HTMLResponse(HTML, headers={"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+
+@app.get("/assets/site.css", include_in_schema=False)
+def stylesheet():
+    return Response(CSS, media_type="text/css")
+
+@app.get("/assets/site.js", include_in_schema=False)
+def script():
+    return Response(JS, media_type="application/javascript")
 
 @app.get("/health")
 def health():
