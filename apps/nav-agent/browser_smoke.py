@@ -7,6 +7,7 @@ import time
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 from benchmark import report
+from stress_eval import report as stress_report
 
 OUT = Path("evidence")
 URL = "http://127.0.0.1:8765"
@@ -35,6 +36,8 @@ def main():
                 assert img.evaluate("(el)=>el.complete && el.naturalWidth > 0")
             desktop.locator("#main").scroll_into_view_if_needed()
             expect(desktop.locator("#compare tr")).to_have_count(4)
+            expect(desktop.locator("#challenge-compare tr")).to_have_count(5)
+            expect(desktop.locator("#challenge-status")).to_contain_text("90 casos")
             desktop.locator("#run").click()
             expect(desktop.locator("#result-title")).to_have_text("Verificación de afiliación")
             expect(desktop.locator("#result-source")).to_have_attribute("href","https://www.gob.pe/sis")
@@ -86,6 +89,7 @@ def main():
             assert not errors, errors
             browser.close()
         (OUT/"benchmark.json").write_text(json.dumps(report(),ensure_ascii=False,indent=2),encoding="utf-8")
+        (OUT/"challenge.json").write_text(json.dumps(stress_report(),ensure_ascii=False,indent=2),encoding="utf-8")
         print("Browser smoke: desktop/mobile, live metrics, insurance sources, escalation, abstention, reduced motion, overflow and JS errors: PASS")
     finally:
         server.terminate()

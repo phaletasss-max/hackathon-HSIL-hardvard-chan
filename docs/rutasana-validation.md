@@ -42,3 +42,6 @@ Benchmark inicial versionado: frases de referencia separadas de frases de evalua
 | Q&A | dossier de resultados, fallos y riesgo, 5 min | equipo |
 
 Ningún punto se autoatribuye como ganado. La guía admite ideas existentes; confirmar reglas específicas del hub y registrar trabajo previo. No reclamar respaldo de Harvard. Sin despliegue público todavía.
+
+## Prueba de estrés de desarrollo v1
+Se añaden 90 casos sintéticos escritos por desarrollo (60 administrativos, 30 fuera de alcance), distintos por texto normalizado de las referencias y del smoke test. Incluye intenciones combinadas, negaciones, errores ortográficos y consultas que requieren abstención. El modelo original permanece congelado. Reporte: python stress_eval.py o GET /api/metrics/challenge; SHA-256 del corpus, matriz de confusión, errores por ID, cobertura, exactitud selectiva global incluyendo falsos positivos fuera de alcance, e intervalos Wilson descriptivos. No equivale a validación independiente o clínica ni demuestra detección de urgencias. El conjunto no es una fuente para ajustar umbrales y después atribuir validación externa. Cualquier fallo bloquea habilitar texto libre hasta revisión. Los resultados reales se publican por CI.

@@ -86,3 +86,9 @@ def demo(s: DemoScenario):
 @app.get("/api/metrics")
 def metrics():
     return report()
+
+
+@app.get("/api/metrics/challenge")
+def challenge_metrics():
+    from stress_eval import report as stress_report
+    return stress_report()

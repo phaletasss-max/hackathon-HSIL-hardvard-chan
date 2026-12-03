@@ -25,7 +25,9 @@ jobs:
       - run: python -m pytest -q
       - name: Report navigation benchmark
         if: matrix.app == 'nav-agent'
-        run: python benchmark.py
+        run: |
+          python benchmark.py
+          python stress_eval.py
   browser:
     runs-on: ubuntu-latest
     defaults:
