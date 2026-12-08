@@ -1,0 +1,95 @@
+{
+ "version": "hemoandes-points-v1",
+ "trained_on": "ENDES 2020-2023 (INEI), children 6-35 months, survey-weighted logistic regression",
+ "validated_on": "ENDES 2024-2025, never used for fitting",
+ "point_log_odds": 0.2,
+ "points": {
+  "age_band": {
+   "24-35": 2,
+   "18-23": 0,
+   "12-17": 3,
+   "6-11": 6
+  },
+  "female": {
+   "1": 0,
+   "0": 1
+  },
+  "altitude_band": {
+   "<500": 0,
+   "500-1999": 2,
+   ">=2000": 3
+  },
+  "natural_region": {
+   "Lima Metropolitana": 0,
+   "Resto Costa": 1,
+   "Selva": 3,
+   "Sierra": 0
+  },
+  "mother_education": {
+   "higher": 0,
+   "secondary": 2,
+   "primary_or_less": 2,
+   "not_in_household": 2
+  },
+  "stunting": {
+   "no": 0,
+   "yes": 1
+  },
+  "flush_toilet": {
+   "1": 0,
+   "0": 1
+  },
+  "electricity": {
+   "1": 0,
+   "0": 1
+  },
+  "young_siblings": {
+   "0": 0,
+   "1+": 1
+  }
+ },
+ "tiers": {
+  "high": 11,
+  "medium": 8
+ },
+ "tiers_validation": {
+  "high": {
+   "share_of_children": 0.1784,
+   "prevalence": 0.5525,
+   "share_of_anaemia_cases": 0.2805,
+   "n": 3809
+  },
+  "medium": {
+   "share_of_children": 0.3425,
+   "prevalence": 0.4032,
+   "share_of_anaemia_cases": 0.3932,
+   "n": 7124
+  },
+  "routine": {
+   "share_of_children": 0.4792,
+   "prevalence": 0.2392,
+   "share_of_anaemia_cases": 0.3263,
+   "n": 8332
+  }
+ },
+ "metrics_validation": {
+  "auc": 0.6649,
+  "auc_within_department": 0.6415,
+  "recall_at_30": 0.4375,
+  "recall_at_30_within_department": 0.4202
+ },
+ "baselines_validation": {
+  "baseline_department": {
+   "auc": 0.5945,
+   "recall_at_30": 0.3796
+  },
+  "baseline_younger_first": {
+   "auc": 0.585,
+   "recall_at_30": 0.4061
+  },
+  "baseline_random": {
+   "auc": 0.5025,
+   "recall_at_30": 0.3111
+  }
+ }
+}
