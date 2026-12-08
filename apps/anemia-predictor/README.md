@@ -6,6 +6,13 @@ HemoAndes es una tabla de 9 preguntas (0 a 19 puntos) que ordena a quién buscar
 - Pipeline offline: `pipeline/` (descarga → unión → etiqueta → validación → entrenamiento). Corre en local y no se despliega.
 - Ficha del modelo: [MODEL_CARD.md](MODEL_CARD.md).
 
+## Estado (2026-12-08)
+
+- **Rama:** `feature-anemia`, creada desde `develop`. El CI de GitHub está en verde y hay 16 pruebas.
+- **Pendiente de despliegue:** falta apuntar el proyecto de Vercel a esta app; los pasos están en [Desplegar en Vercel](#desplegar-en-vercel).
+- **Sin cambios:** RutaSana (`feature-rutasana-ai`, `feature-rutasana-trained-model`) y el proyecto `kuyay-care-clinical` siguen como estaban. No se borró nada.
+- **Pendiente de revisión:** dos decisiones del equipo; ver [Decisiones pendientes del equipo](#decisiones-pendientes-del-equipo).
+
 ## Resultados (ENDES 2024–2025, datos no usados para construir la tabla)
 
 | Estrategia para decidir a quién buscar primero | AUC | Casos hallados buscando al 30 % |
@@ -19,6 +26,13 @@ HemoAndes es una tabla de 9 preguntas (0 a 19 puntos) que ordena a quién buscar
 - **Por nivel de prioridad**, la anemia fue del 55 % en prioridad alta (18 % de los niños), del 40 % en media (34 %) y del 24 % en habitual (48 %).
 - **Dentro de cada departamento** el AUC es 0,641. Para anemia moderada o severa, el AUC es 0,69.
 - **Límite principal:** la discriminación es moderada. En Puno el AUC es 0,55, así que allí conviene buscar a todos los niños.
+
+### Cómo leer estos resultados
+
+- **El límite está en los datos de encuesta, no en el algoritmo.** Un gradient boosting con más variables llega a 0,673. Añadir la anemia de la madre (RECH5) sube el AUC solo 0,01.
+- **La tabla ordena mejor que cualquier regla simple, pero de forma moderada.** Sirve para decidir a quién buscar primero, no a quién dejar de tamizar.
+- **Probabilidad:** la web no muestra una probabilidad individual. La anemia subió entre 2020–2023 y 2024–2025, así que el modelo la subestimaría unos 3 puntos. En su lugar muestra la prevalencia observada en cada nivel.
+- **Siguiente paso propuesto:** un piloto retrospectivo con datos anonimizados de establecimientos (historial de hemoglobina y suplementación de HIS/CRED), con autorización y aprobación ética. Ahí es donde la priorización debería mejorar frente a esta línea base.
 
 ### Validación de la etiqueta
 
@@ -71,13 +85,24 @@ La ENDES 2018–2019 solo está en SPSS/DBF y con otros códigos de módulo, por
 
 ## Desplegar en Vercel
 
-1. En el proyecto de Vercel, en **Settings → Build and Deployment**, poner **Root Directory** = `apps/anemia-predictor`. Framework: FastAPI (detección automática), sin comandos de build. Python sale de `.python-version`.
-2. En **Settings → Environments → Production → Branch Tracking**, poner la rama `feature-anemia`, o la rama que el equipo apruebe.
-3. No hacen falta variables de entorno ni servicios externos.
-4. Después de desplegar, probar `/health` y `/` y hacer un cálculo de prueba.
+La app reemplaza a RutaSana en el proyecto de Vercel que hoy publica `kuyay-care-rutasana`. Pasos en el panel de ese proyecto:
+
+1. **Settings → Build and Deployment → Root Directory:** `apps/anemia-predictor`. El framework es FastAPI (se detecta solo) y no lleva comandos de build. La versión de Python sale de `.python-version` (3.12).
+2. **Settings → Environments → Production → Branch Tracking:** `feature-anemia`, o la rama que el equipo apruebe más adelante (por ejemplo, `main` tras el PR).
+3. **Deployments → Create Deployment** con la rama `feature-anemia`, para publicar sin esperar un nuevo push.
+4. **Settings → Domains:** renombrar el dominio. Lo decide el equipo.
+5. **Comprobar:** abrir `/health` (debe responder `{"status":"ok"}`) y `/`, y completar las 9 preguntas de la calculadora.
+
+No hacen falta variables de entorno ni servicios externos. Los microdatos no están en el repositorio, así que nunca llegan a Vercel; el despliegue solo lee `scorecard.json` y `pipeline/results/*.json`.
+
+## Decisiones pendientes del equipo
+
+1. **`scorecard.json` en Git.** CONTRIBUTING prohíbe subir "model artifacts", pero la web necesita la tabla de puntos. El archivo contiene solo puntos enteros, cortes y métricas agregadas, sin datos de ningún niño. Si el equipo no lo aprueba, la alternativa es copiar la tabla al código o publicarla aparte.
+2. **Cortes de prioridad.** Prioridad alta es de 11 a 19 puntos y media de 8 a 10. Son provisionales: vienen de los percentiles 80 y 50 del entrenamiento y deben acordarse con personal clínico antes de usarlos en servicio.
+3. **Integración.** Cuando se revise, abrir un PR de `feature-anemia` a `develop` y luego a `main`, según CONTRIBUTING.
 
 ## Privacidad y uso responsable
 
 - La calculadora no pide nombres, documentos ni direcciones, y no guarda ni registra respuestas.
 - Los encabezados de seguridad incluyen CSP estricta, `no-store`, `nosniff` y `frame-ancestors 'none'`. Los cuerpos POST se limitan a 1 KB de JSON.
-- Es un prototipo de investigación, no un dispositivo médico. Los umbrales de prioridad (20 % / 30 % / 50 % de la distribución de entrenamiento) son provisionales y deben acordarse con el equipo clínico. Antes de usarlo en servicio hay que validarlo con registros de establecimientos (HIS/CRED), con autorización y evaluación ética.
+- Es un prototipo de investigación, no un dispositivo médico. Antes de usarlo en servicio hay que validarlo con registros de establecimientos (HIS/CRED), con autorización y evaluación ética.
