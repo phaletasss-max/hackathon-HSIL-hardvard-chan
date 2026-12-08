@@ -28,4 +28,6 @@ Challenge benchmark: python stress_eval.py. Keep stress_cases.py v1 frozen; do n
 
 Offline evaluation: read ../../docs/rutasana-evaluation-protocol.md and ../../docs/rutasana-model-experiments.md. Use python compare_candidate.py for exposed regression comparisons. The experimental scope-gate-v2 is not the production demo; preserve that boundary. Candidate reports are saved by CI. No model may claim independent validation before human provenance review.
 
+Trained model (feature-rutasana-trained-model): rutasana-softmax-v1, free text via /api/ask, experimental and preview-only. Retrain only from versioned synthetic corpus files; never ship a binary model; keep train/calibration/held-out disjoint from each other and from frozen sets; never tune on held-out; keep the regression floors in tests/test_trained_model.py. No external AI calls. See ../../docs/rutasana-trained-model.md.
+
 Presentation: /present?lang=en or es. Run python export_presentation.py for standalone HTML. Metrics are computed; offline snapshots must not be misrepresented as live calls. Keep the clinical and independent validation caveats visible.

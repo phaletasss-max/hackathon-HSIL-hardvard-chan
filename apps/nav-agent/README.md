@@ -4,6 +4,9 @@ Web de investigación v0.2: interfaz responsive con visualización CSS 3D, demo 
 
 **Solo investigación con datos ficticios. No introducir datos reales.** No se ha validado para uso clínico.
 
+## Ask Lab — modelo entrenado (experimental)
+Sección #ask y POST /api/ask: pregunta libre → filtro de identificadores → filtro de seguridad → modelo softmax entrenado localmente (`trained_model.py`, corpus en `corpus/`) → tarjetas oficiales (`answer_cards.py`). Sin API externa ni almacenamiento. GET /api/metrics/model calcula las métricas. `python trained_model.py` imprime el informe. Solo en rama/preview hasta pasar los gates. Ver [ficha del modelo](../../docs/rutasana-trained-model.md).
+
 ## Local (Python 3.12)
 Desde `apps/nav-agent`:
 ```sh
