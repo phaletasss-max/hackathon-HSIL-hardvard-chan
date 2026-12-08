@@ -79,7 +79,8 @@ def load(name):
 def corpus_sha256():
     digest = hashlib.sha256()
     for name in sorted(FILES.values()):
-        digest.update(name.encode() + b"\0" + (CORPUS / name).read_bytes())
+        # Normalise line endings so Windows checkouts and Linux deployments report the same hash.
+        digest.update(name.encode() + b"\0" + (CORPUS / name).read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
 
 
