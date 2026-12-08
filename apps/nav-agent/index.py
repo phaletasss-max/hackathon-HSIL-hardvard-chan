@@ -106,6 +106,25 @@ def sources():
     return public_catalog()
 
 
+# Experimental free-text assistant: trained local model, no external AI, nothing stored.
+from assistant import answer as assistant_answer, MAX_QUESTION
+
+class AskQuestion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    synthetic: Literal[True]
+    question: str = Field(min_length=1, max_length=MAX_QUESTION)
+    insurance: Literal["unknown", "SIS", "EsSalud", "private"] = "unknown"
+
+@app.post("/api/ask")
+def ask(body: AskQuestion):
+    return assistant_answer(body.question, body.insurance)
+
+@app.get("/api/metrics/model")
+def model_metrics():
+    from trained_model import report as model_report
+    return model_report()
+
+
 from impact import ImpactScenario, calculate
 
 @app.post("/api/impact")
