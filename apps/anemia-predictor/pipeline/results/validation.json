@@ -1,0 +1,73 @@
+{
+ "indicator": "children 6-35 months, de facto, haemoglobin measured, weighted",
+ "years": {
+  "2020": {
+   "n": 6171,
+   "ours_who_2024": 30.4,
+   "inei_variable_rm_363_2022": 40.0
+  },
+  "2021": {
+   "n": 11044,
+   "ours_who_2024": 28.4,
+   "inei_variable_rm_363_2022": 38.8
+  },
+  "2022": {
+   "n": 10722,
+   "ours_who_2024": 33.5,
+   "inei_variable_rm_363_2022": 42.4
+  },
+  "2023": {
+   "n": 10145,
+   "ours_who_2024": 34.6,
+   "inei_variable_rm_363_2022": 43.1
+  },
+  "2024": {
+   "n": 9959,
+   "ours_who_2024": 35.3,
+   "inei_variable_rm_363_2022": 43.7,
+   "inei_variable_who_2024": 35.3,
+   "agreement_with_inei_variable": 1.0,
+   "published": {
+    "Perú": {
+     "published": 35.3,
+     "ours": 35.3,
+     "n": 9959
+    },
+    "Arequipa": {
+     "published": 43.9,
+     "ours": 43.9,
+     "n": 329
+    },
+    "Puno": {
+     "published": 53.1,
+     "ours": 53.1,
+     "n": 266
+    }
+   }
+  },
+  "2025": {
+   "n": 9306,
+   "ours_who_2024": 34.9,
+   "inei_variable_rm_363_2022": 43.4,
+   "inei_variable_who_2024": 34.9,
+   "agreement_with_inei_variable": 1.0,
+   "published": {
+    "Perú": {
+     "published": 34.9,
+     "ours": 34.9,
+     "n": 9306
+    },
+    "Arequipa": {
+     "published": 40.4,
+     "ours": 40.4,
+     "n": 301
+    },
+    "Puno": {
+     "published": 56.1,
+     "ours": 56.1,
+     "n": 223
+    }
+   }
+  }
+ }
+}

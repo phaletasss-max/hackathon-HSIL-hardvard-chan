@@ -1,0 +1,248 @@
+{
+ "2020-anaemia": {
+  "year": 2020,
+  "role": "anaemia",
+  "survey": 739,
+  "module": 1638,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/739-Modulo1638.zip",
+  "bytes": 6657716,
+  "sha256": "e9bbf646dde6d37ccca5a178a597141416c1cbb5dafb05a9a7d4d2e5e8c78f55",
+  "csv": [
+   "REC44.csv",
+   "RECH5.csv",
+   "RECH6.csv"
+  ]
+ },
+ "2020-dwelling": {
+  "year": 2020,
+  "role": "dwelling",
+  "survey": 739,
+  "module": 1630,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/739-Modulo1630.zip",
+  "bytes": 2845986,
+  "sha256": "ff512975ed85fdd5a9a971b5ae04a85b1a204079c81d8b0196a5b3aaff53add9",
+  "csv": [
+   "RECH23.csv"
+  ]
+ },
+ "2020-household": {
+  "year": 2020,
+  "role": "household",
+  "survey": 739,
+  "module": 1629,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/739-Modulo1629.zip",
+  "bytes": 4371696,
+  "sha256": "3ed39a91a0313897105bc0969b5fed8f6b14bd91f15628ead07f1b852d94cd87",
+  "csv": [
+   "RECH0.csv",
+   "RECH1.csv",
+   "RECH4.csv",
+   "RECHM.csv"
+  ]
+ },
+ "2021-anaemia": {
+  "year": 2021,
+  "role": "anaemia",
+  "survey": 760,
+  "module": 1638,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/760-Modulo1638.zip",
+  "bytes": 6578820,
+  "sha256": "fd9fea9eff3d880673955a294d1dfabb643d4385adaf6af84218eae57dfe08ff",
+  "csv": [
+   "REC44.csv",
+   "RECH5.csv",
+   "RECH6.csv"
+  ]
+ },
+ "2021-dwelling": {
+  "year": 2021,
+  "role": "dwelling",
+  "survey": 760,
+  "module": 1630,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/760-Modulo1630.zip",
+  "bytes": 3645313,
+  "sha256": "3629f217fbe0b80ba5f95621406e06cfbd50a88758b25e0366b9b6157e56045a",
+  "csv": [
+   "RECH23.csv"
+  ]
+ },
+ "2021-household": {
+  "year": 2021,
+  "role": "household",
+  "survey": 760,
+  "module": 1629,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/760-Modulo1629.zip",
+  "bytes": 5219768,
+  "sha256": "476660ceb5718dff5cc54851adbfbb5f12dc69c7064a3e41d5e57aa105854b12",
+  "csv": [
+   "RECH0.csv",
+   "RECH1.csv",
+   "RECH4.csv",
+   "RECHM.csv"
+  ]
+ },
+ "2022-anaemia": {
+  "year": 2022,
+  "role": "anaemia",
+  "survey": 786,
+  "module": 1638,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/786-Modulo1638.zip",
+  "bytes": 6740541,
+  "sha256": "6a55516437869f8263238b9b9fc498c047e12f6dc7e56fb581b522cb3e996b6c",
+  "csv": [
+   "REC44.csv",
+   "RECH5.csv",
+   "RECH6.csv"
+  ]
+ },
+ "2022-dwelling": {
+  "year": 2022,
+  "role": "dwelling",
+  "survey": 786,
+  "module": 1630,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/786-Modulo1630.zip",
+  "bytes": 3577248,
+  "sha256": "35c2fe920c74565a4fef764dfbd7d5c383f0a8811c3498624d936838ff4ab47e",
+  "csv": [
+   "RECH23.csv"
+  ]
+ },
+ "2022-household": {
+  "year": 2022,
+  "role": "household",
+  "survey": 786,
+  "module": 1629,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/786-Modulo1629.zip",
+  "bytes": 5080662,
+  "sha256": "ad4442a0a2723767c0d093ca5223dea53dd66b106e6457555be29284c4698d24",
+  "csv": [
+   "RECH0.csv",
+   "RECH1.csv",
+   "RECH4.csv",
+   "RECHM.csv"
+  ]
+ },
+ "2023-anaemia": {
+  "year": 2023,
+  "role": "anaemia",
+  "survey": 910,
+  "module": 1638,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/910-Modulo1638.zip",
+  "bytes": 9615914,
+  "sha256": "67b9061450891a5407101f0598a62ec837ff2e948eb55f1d6ac3e7eb48e8b5ca",
+  "csv": [
+   "REC44_2023.csv",
+   "RECH5_2023.csv",
+   "RECH6_2023.csv"
+  ]
+ },
+ "2023-dwelling": {
+  "year": 2023,
+  "role": "dwelling",
+  "survey": 910,
+  "module": 1630,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/910-Modulo1630.zip",
+  "bytes": 5522124,
+  "sha256": "73e906a8b5d8b5207a09b29992c1370828a23eb2e6822d7f9454ed1d78c77cee",
+  "csv": [
+   "RECH23_2023.csv"
+  ]
+ },
+ "2023-household": {
+  "year": 2023,
+  "role": "household",
+  "survey": 910,
+  "module": 1629,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/910-Modulo1629.zip",
+  "bytes": 6957790,
+  "sha256": "d3e20abc0576e8d58503a6f4de89d726d49d667937be45a44d6124ac8477a3cf",
+  "csv": [
+   "RECH0_2023.csv",
+   "RECH1_2023.csv",
+   "RECH4_2023.csv",
+   "RECHM_2023.csv"
+  ]
+ },
+ "2024-anaemia": {
+  "year": 2024,
+  "role": "anaemia",
+  "survey": 968,
+  "module": 1638,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/968-Modulo1638.zip",
+  "bytes": 8583664,
+  "sha256": "03e7abad8c233615ec03a2f0b1720132ba4728132e795700a9b58271bc238302",
+  "csv": [
+   "REC44_2024.csv",
+   "RECH5_2024.csv",
+   "RECH6_2024.csv"
+  ]
+ },
+ "2024-dwelling": {
+  "year": 2024,
+  "role": "dwelling",
+  "survey": 968,
+  "module": 1630,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/968-Modulo1630.zip",
+  "bytes": 3109441,
+  "sha256": "6ffe7b0a2ecd9b69189e6880422ba7f1fdf2babdc7c81d5ef4e9f3423ed5469a",
+  "csv": [
+   "RECH23_2024.csv"
+  ]
+ },
+ "2024-household": {
+  "year": 2024,
+  "role": "household",
+  "survey": 968,
+  "module": 1629,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/968-Modulo1629.zip",
+  "bytes": 4560475,
+  "sha256": "a1cdbb77e5439a77e11ea91539ad0461ace5fbd8963165a6013f3852ddf57be9",
+  "csv": [
+   "RECH0_2024.csv",
+   "RECH1_2024.csv",
+   "RECH4_2024.csv",
+   "RECHM_2024.csv"
+  ]
+ },
+ "2025-anaemia": {
+  "year": 2025,
+  "role": "anaemia",
+  "survey": 1038,
+  "module": 1638,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/1038-Modulo1638.zip",
+  "bytes": 8544327,
+  "sha256": "1408cf26aab6f890d3d87b091067979d3f005e3e32b0911a7c281c73d319ad36",
+  "csv": [
+   "REC44_2025.csv",
+   "RECH5_2025.csv",
+   "RECH6_2025.csv"
+  ]
+ },
+ "2025-dwelling": {
+  "year": 2025,
+  "role": "dwelling",
+  "survey": 1038,
+  "module": 1630,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/1038-Modulo1630.zip",
+  "bytes": 3178199,
+  "sha256": "23679820c8a1e7e9d4fc6e13e78d21111c8d4d73010494d770c9a3287df2aef2",
+  "csv": [
+   "RECH23_2025.csv"
+  ]
+ },
+ "2025-household": {
+  "year": 2025,
+  "role": "household",
+  "survey": 1038,
+  "module": 1629,
+  "url": "https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/1038-Modulo1629.zip",
+  "bytes": 4629553,
+  "sha256": "a2ccb43f83e527b1b015a2ea8c15ab0319f7b2bf5e522e6338d5b83c4a547343",
+  "csv": [
+   "RECH0_2025.csv",
+   "RECH1_2025.csv",
+   "RECH4_2025.csv",
+   "RECHM_2025.csv"
+  ]
+ }
+}
